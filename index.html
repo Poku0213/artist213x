@@ -46,7 +46,7 @@ nav a.l:hover,nav a.l.on{text-decoration:underline;text-underline-offset:5px}
 
 /* hero */
 .hero{position:relative;height:100svh;min-height:560px;overflow:hidden;background:#000}
-.hero .lay{position:absolute;inset:0;background:url(img/kiriyama-v50.webp) 60% 40%/cover no-repeat}
+.hero .lay{position:absolute;inset:0;background:url(img/kiriyama-v67.webp) 60% 40%/cover no-repeat}
 .hero .lay{animation:settle 2.6s var(--ease) both}
 @keyframes settle{from{transform:scale(1.08)}to{transform:none}}
 .hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(12,11,10,.55) 0,rgba(12,11,10,0) 28%,rgba(12,11,10,0) 55%,rgba(12,11,10,.95) 100%);pointer-events:none}
@@ -126,6 +126,10 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-s
 .compare .t.a{left:12px}.compare .t.b{right:12px}
 .cap2{font-size:14px;color:var(--mute);margin-top:10px}
 .frames{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:16px;margin-top:clamp(40px,6vw,90px)}
+.frames .wide{grid-column:1/-1}
+.sh{font-size:clamp(20px,2.4vw,30px);font-weight:600;margin-top:clamp(56px,8vw,120px);letter-spacing:.02em}
+.sh+.frames{margin-top:20px}
+.credits{font-size:13px;line-height:1.8;color:var(--mute);margin-top:clamp(40px,6vw,80px);max-width:60ch}
 .frames figure{margin:0}
 .frames figcaption{font-size:14px;color:var(--mute);margin-top:8px}
 .next{display:block;margin-top:clamp(60px,8vw,120px);border-top:1px solid var(--line);padding-top:24px;text-decoration:none}
@@ -228,11 +232,15 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-s
 <script>
 {
 const P=[
- {id:'kiriyama',cat:'場景',t:'戰國・霧山峠',y:'2026',tools:'Blender、Cycles',role:'場景設計、建模擺放、燈光、算圖',
-  img:'img/kiriyama-v50.webp',
-  lead:'從茶屋屋簷下抬頭，看見霧裡的天守。',
-  d:['一座卡在山峽裡的戰國城下町。我想讓前景的生活感和遠處的城郭拉出層次。','從 v26 一路改到 v50：加了煙霧、旗幟、門衛、石階和人物，光線從平光改成側逆光，讓石垣和屋瓦的質感跑出來。'],
-  cmp:['img/kiriyama-v26.webp','img/kiriyama-v50.webp','v26','v50 定稿','拖拉中間的線，看 v26 到 v50 改了什麼。']},
+ {id:'kiriyama',cat:'場景',t:'戰國・霧山峠',y:'2026',tools:'Blender、Cycles、Python',role:'場景設計、模組資產、建模擺放、材質、燈光、算圖',
+  img:'img/kiriyama-v67.webp',
+  lead:'從茶屋屋簷下抬頭，看見霧裡扼住山口的大櫓門。',
+  d:['戰國末期山道上的關所兼宿場町。前景是茶屋、旅人和馬，後面是守著山口的大櫓門，想讓生活感和城砦拉出層次。','建築都是自己做的模組，先在 Kit.blend 做了 351 件，再連結進主場景擺放。大櫓門的黑漆外壁和一層層屋簷，借了戰國盔甲的片狀節奏。','從 v26 一路改到 v67：加了煙霧、旗幟、門衛、石階、馬廄和雞，光線改成側逆光，讓石垣和屋瓦的質感出來。'],
+  cmp:['img/kiriyama-clay.webp','img/kiriyama-v67.webp','白模','v67 定稿','拖拉中間的線，看白模打光和最後成品差在哪。'],
+  sec:[['製作過程',[['img/kiriyama-stages.webp','v26、v38、v60、v67 四個階段',1],['img/kiriyama-passes.webp','同一個鏡頭拆開看：線框、白模、AO、最後算圖',1],['img/kiriyama-greybox.webp','一開始的灰模量體'],['img/kiriyama-assembly.webp','把模組資產擺進去的白模階段']]],
+   ['細節',[['img/kiriyama-crest.webp','唐破風下的鳳凰家紋，用燻黑赤銅的材質，只在凸起的稜線透出一點銅色'],['img/kiriyama-guards.webp','大櫓門口的守衛和篝火'],['img/kiriyama-stable.webp','三格馬廄和前院的雞']]],
+   ['模組資產',[['img/kiriyama-kit.webp','整套模組：大櫓門、見張櫓、木戶、茶屋和町屋',1],['img/kiriyama-teahouse.webp','峠茶屋'],['img/kiriyama-townhouses.webp','宿場町屋'],['img/kiriyama-props.webp','關所的旗幟、柵欄和小道具']]]],
+  credits:'場景裡的武士、馬與騎手、烏鴉、雞、黑松、楓樹和鯱瓦，取自 Sketchfab 上 ggFalcon、chenchanchong、obeyjef、Lahcen.el、zixisun51、Hdjusj、Rigardas.Kusleika、mattzch、Helindu、seirogan 的模型（CC 授權），米子城懸魚取自 thank_you；地面貼圖來自 Poly Haven（CC0）。其餘建築和道具是我自己做的。'},
  {id:'seq01',cat:'動畫',t:'《逆雨》漫畫網點風短片',y:'2026',tools:'Maya',role:'Layout、著色、算圖',
   img:'img/seq01-0100.webp',yt:'-x6nM2Ql3Cw',
   lead:'讓 3D 畫面看起來像一頁會動的漫畫。',
@@ -286,7 +294,9 @@ function proj(p){
  <div class="desc"><p class="lead rv">${p.lead}</p><div class="rv">${p.d.map(x=>`<p>${x}</p>`).join('')}</div></div>
  ${p.cmp?`<div class="compare rv" style="--p:50%"><img src="${p.cmp[1]}" alt="${p.cmp[3]}"><img class="top" src="${p.cmp[0]}" alt="${p.cmp[2]}"><div class="bar"></div><span class="t a">${p.cmp[2]}</span><span class="t b">${p.cmp[3]}</span><input type="range" min="0" max="100" value="50" aria-label="比較 ${p.cmp[2]} 和 ${p.cmp[3]}"></div><div class="cap2">${p.cmp[4]}</div>`:''}
  ${p.frames?`<div class="frames">${p.frames.map(([s,c])=>`<figure class="rv"><img src="${s}" alt="${c}" loading="lazy"><figcaption>${c}</figcaption></figure>`).join('')}</div>`:''}
- <a class="next" href="#p-${n.id}"><span class="lbl">下一件作品</span><b>${n.t} →</b></a>`;
+ ${p.sec?p.sec.map(([h,xs])=>`<h2 class="sh rv">${h}</h2><div class="frames">${xs.map(([src,c,w])=>`<figure class="rv${w?' wide':''}"><img src="${src}" alt="${c}" loading="lazy"><figcaption>${c}</figcaption></figure>`).join('')}</div>`).join(''):''}
+ ${p.credits?`<p class="credits rv">${p.credits}</p>`:''}
+  <a class="next" href="#p-${n.id}"><span class="lbl">下一件作品</span><b>${n.t} →</b></a>`;
  const c=$('#projBody .compare');
  if(c){const r=c.querySelector('input');r.addEventListener('input',()=>c.style.setProperty('--p',r.value+'%'))}
 }
