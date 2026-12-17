@@ -39,6 +39,7 @@ body:before{content:"";position:fixed;inset:-50%;z-index:60;pointer-events:none;
 
 /* nav */
 nav{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;align-items:center;gap:6px;padding:14px max(5vw,18px);mix-blend-mode:difference;color:#fff}
+nav.solid{mix-blend-mode:normal;background:var(--bg);border-bottom:1px solid var(--line)}
 nav .logo{font:900 22px/1 var(--serif);text-decoration:none;margin-right:auto;padding:10px 0}
 nav a.l{text-decoration:none;font-size:14px;padding:12px 10px;letter-spacing:.04em}
 nav a.l span{opacity:.6;margin-right:4px}
@@ -252,17 +253,17 @@ const P=[
   lead:'從茶屋屋簷下抬頭，看見霧裡扼住山口的大櫓門。',
   d:['戰國末期山道上的關所兼宿場町。前景是茶屋、旅人和馬，後面是守著山口的大櫓門，想讓生活感和城砦拉出層次。','建築都是自己做的模組，先在 Kit.blend 做了 351 件，再連結進主場景擺放。大櫓門的黑漆外壁和一層層屋簷，借了戰國盔甲的片狀節奏。','從 v26 一路改到 v67：加了煙霧、旗幟、門衛、石階、馬廄和雞，光線改成側逆光，讓石垣和屋瓦的質感出來。'],
   cmp:['img/kiriyama-clay.webp','img/kiriyama-v67.webp','白模','v67 定稿','拖拉中間的線，看白模打光和最後成品差在哪。'],
-  sec:[['製作過程',[['img/kiriyama-greybox.webp','一開始的灰模量體'],['img/kiriyama-assembly.webp','把模組資產擺進去的白模階段']],[
-    ['四個版本','同一個鏡頭從 v26 做到 v67，點下面的版本切換。',[
-     ['img/kiriyama-v26.webp','v26 灰模打光','地形定型，先確認陽光角度和建築量體。'],
-     ['img/kiriyama-v38.webp','v38 構圖','放進騎馬武士、鳳凰軍旗，用茶屋框住視線，加霧拉景深。'],
-     ['img/kiriyama-v50.webp','v50 材質細節','前景石板的水窪反射、甲冑和木構細節，色調定下來。'],
-     ['img/kiriyama-v67.webp','v67 定稿','大櫓門換成燻黑赤銅雙懸魚和丸に鳳凰浮雕，加上守衛、烏鴉和馬廄。']]],
-    ['拆開來看','同一張定稿拆成四層，點下面切換。',[
-     ['img/kiriyama-wire.webp','線框','原生四角面拓撲，看得出模組怎麼拼。'],
-     ['img/kiriyama-clay.webp','白模','拿掉材質，只看量體和實際打光。'],
-     ['img/kiriyama-ao.webp','AO','環境光遮蔽，看結構的深度和接縫。'],
-     ['img/kiriyama-v67.webp','定稿','材質、大氣霧和調色全部打開。']]]]],
+  sec:[['製作過程',[['img/kiriyama-greybox.webp','Stage 0：Greybox'],['img/kiriyama-assembly.webp','Stage 1：Clay 資產組裝']],[
+    ['四個版本','同一個鏡頭的四個版本，點下面切換。',[
+     ['img/kiriyama-v26.webp','v26',''],
+     ['img/kiriyama-v38.webp','v38',''],
+     ['img/kiriyama-v50.webp','v50',''],
+     ['img/kiriyama-v67.webp','v67','']]],
+    ['拆開來看','同一張圖拆成四層，點下面切換。',[
+     ['img/kiriyama-wire.webp','Wireframe',''],
+     ['img/kiriyama-clay.webp','Clay',''],
+     ['img/kiriyama-ao.webp','AO',''],
+     ['img/kiriyama-v67.webp','Final','']]]]],
    ['細節',[['img/kiriyama-crest.webp','唐破風下的鳳凰家紋，用燻黑赤銅的材質，只在凸起的稜線透出一點銅色'],['img/kiriyama-guards.webp','大櫓門口的守衛和篝火'],['img/kiriyama-stable.webp','三格馬廄和前院的雞']]],
    ['模組資產',[['img/kiriyama-kit.webp','整套模組：大櫓門、見張櫓、木戶、茶屋和町屋',1],['img/kiriyama-teahouse.webp','峠茶屋'],['img/kiriyama-townhouses.webp','宿場町屋'],['img/kiriyama-props.webp','關所的旗幟、柵欄和小道具']]]],
   credits:'場景裡的武士、馬與騎手、烏鴉、雞、黑松、楓樹和鯱瓦，取自 Sketchfab 上 ggFalcon、chenchanchong、obeyjef、Lahcen.el、zixisun51、Hdjusj、Rigardas.Kusleika、mattzch、Helindu、seirogan 的模型（CC 授權），米子城懸魚取自 thank_you；地面貼圖來自 Poly Haven（CC0）。其餘建築和道具是我自己做的。'},
@@ -319,7 +320,7 @@ function proj(p){
  <div class="desc"><p class="lead rv">${p.lead}</p><div class="rv">${p.d.map(x=>`<p>${x}</p>`).join('')}</div></div>
  ${p.cmp?`<div class="compare rv" style="--p:50%"><img src="${p.cmp[1]}" alt="${p.cmp[3]}"><img class="top" src="${p.cmp[0]}" alt="${p.cmp[2]}"><div class="bar"></div><span class="t a">${p.cmp[2]}</span><span class="t b">${p.cmp[3]}</span><input type="range" min="0" max="100" value="50" aria-label="比較 ${p.cmp[2]} 和 ${p.cmp[3]}"></div><div class="cap2">${p.cmp[4]}</div>`:''}
  ${p.frames?`<div class="frames">${p.frames.map(([s,c])=>`<figure class="rv"><img src="${s}" alt="${c}" loading="lazy"><figcaption>${c}</figcaption></figure>`).join('')}</div>`:''}
- ${p.sec?p.sec.map(([h,xs,st])=>`<h2 class="sh rv">${h}</h2>${st?st.map(([t,sub,it])=>`<div class="steps rv"><h3>${t}</h3><p class="sub">${sub}</p><div class="stage">${it.map(([src,l],k)=>`<img class="${k==it.length-1?'on':''}" src="${src}" alt="${t}：${l}" loading="lazy">`).join('')}<span class="tag">${it[it.length-1][1]}</span></div><div class="tabs" role="tablist">${it.map(([src,l,c],k)=>`<button role="tab" class="${k==it.length-1?'on':''}" aria-selected="${k==it.length-1}" data-k="${k}"><img src="${src}" alt="" loading="lazy"><b>${l}</b><span>${c}</span></button>`).join('')}</div></div>`).join(''):''}${xs.length?`<div class="frames">${xs.map(([src,c,w])=>`<figure class="rv${w?' wide':''}"><img src="${src}" alt="${c}" loading="lazy"><figcaption>${c}</figcaption></figure>`).join('')}</div>`:''}`).join(''):''}
+ ${p.sec?p.sec.map(([h,xs,st])=>`<h2 class="sh rv">${h}</h2>${st?st.map(([t,sub,it])=>`<div class="steps rv"><h3>${t}</h3><p class="sub">${sub}</p><div class="stage">${it.map(([src,l],k)=>`<img class="${k==it.length-1?'on':''}" src="${src}" alt="${t}：${l}" loading="lazy">`).join('')}<span class="tag">${it[it.length-1][1]}</span></div><div class="tabs" role="tablist">${it.map(([src,l,c],k)=>`<button role="tab" class="${k==it.length-1?'on':''}" aria-selected="${k==it.length-1}" data-k="${k}"><img src="${src}" alt="" loading="lazy"><b>${l}</b>${c?`<span>${c}</span>`:''}</button>`).join('')}</div></div>`).join(''):''}${xs.length?`<div class="frames">${xs.map(([src,c,w])=>`<figure class="rv${w?' wide':''}"><img src="${src}" alt="${c}" loading="lazy"><figcaption>${c}</figcaption></figure>`).join('')}</div>`:''}`).join(''):''}
  ${p.credits?`<p class="credits rv">${p.credits}</p>`:''}
   <a class="next" href="#p-${n.id}"><span class="lbl">下一件作品</span><b>${n.t} →</b></a>`;
  const c=$('#projBody .compare');
@@ -358,6 +359,8 @@ const L=$('#loader');
 if(RM)L.remove();
 else{setTimeout(()=>L.classList.add('done'),1100);L.addEventListener('transitionend',()=>L.remove());L.addEventListener('click',()=>L.classList.add('done'))}
 }
+
+const navEl=document.querySelector('nav');const solid=()=>navEl.classList.toggle('solid',scrollY>40||!$('#proj').hidden);addEventListener('scroll',solid,{passive:true});addEventListener('hashchange',()=>setTimeout(solid,50));setTimeout(solid,0);
 </script>
 </body>
 </html>
