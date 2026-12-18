@@ -248,7 +248,7 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-s
 <script>
 {
 const P=[
- {id:'kiriyama',cat:'場景',t:'戰國・霧山峠',y:'2026',tools:'Blender、Cycles、Python',role:'場景設計、模組資產、建模擺放、材質、燈光、算圖',
+ {id:'kiriyama',cat:'場景',t:'戰國・霧山峠',y:'2026 年 11 月',yl:'完成日',tools:'Blender、Cycles、Python',role:'場景設計、模組資產、建模擺放、材質、燈光、算圖',
   img:'img/kiriyama-v68.webp',
   lead:'從茶屋屋簷下抬頭，看見霧裡扼住山口的大櫓門。',
   d:['戰國末期山道上的關所兼宿場町。前景是茶屋、旅人和馬，後面是守著山口的大櫓門，想讓生活感和城砦拉出層次。','建築都是自己做的模組，先在 Kit.blend 做了 351 件，再連結進主場景擺放。大櫓門的黑漆外壁和一層層屋簷，借了戰國盔甲的片狀節奏。','從 v26 一路改到 v67：加了煙霧、旗幟、門衛、石階、馬廄和雞，光線改成側逆光，讓石垣和屋瓦的質感出來。'],
@@ -311,7 +311,7 @@ $('#filters').addEventListener('click',e=>{const b=e.target.closest('button');if
 /* project page */
 function proj(p){
  const i=P.indexOf(p),n=P[(i+1)%P.length];
- const f=[['分類',p.cat],['年份',p.y],['工具',p.tools],['負責',p.role]];
+ const f=[['分類',p.cat],[p.yl||'年份',p.y],['工具',p.tools],['負責',p.role]];
  $('#projBody').innerHTML=`<a class="back" href="#work">← 回到作品</a>
  <div class="lbl">(${String(i+1).padStart(2,'0')}) ${p.cat}</div>
  <h1>${p.t}</h1>
