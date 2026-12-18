@@ -2,365 +2,2963 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Poku 作品集</title>
-<meta name="claude:search" content="A dark, editorial, motion-driven personal portfolio website draft for a 3D animation student. Opens with a name-reveal loader, a full-bleed foggy Japanese mountain-pass render, oversized serif typography with numbered section labels, a project grid with large images shown directly, page-wipe transitions, a before/after comparison slider for process renders, and a bold red contact band. Similar to Awwwards-style 3D artist portfolios.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b0a09">
+<title>Poku 作品集 — 3D 動畫・場景・風格化算圖</title>
+<meta name="description" content="Poku — 3D 動畫、場景與風格化算圖作品集。專注於空氣感 3D 場景、Blender/Cycles 模組建築與漫畫/水墨風格化著色。">
+<meta property="og:title" content="Poku 作品集 — 3D 動畫・場景・風格化算圖">
+<meta property="og:description" content="臺北城市科技大學 3D 動畫。做有空氣感的場景，也做會動的漫畫。">
+<meta property="og:type" content="website">
+<meta property="og:image" content="img/kiriyama-v68.webp">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Poku 作品集 — 3D 動畫・場景・風格化算圖">
+<meta name="twitter:description" content="臺北城市科技大學 3D 動畫。做有空氣感的場景，也做會動的漫畫。">
+<meta name="twitter:image" content="img/kiriyama-v68.webp">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%230b0a09'/%3E%3Ctext x='14' y='47' font-family='Georgia,serif' font-weight='900' font-size='42' fill='%23f1ebe1'%3EP%3C/text%3E%3Ccircle cx='48' cy='43' r='5' fill='%23d6402f'/%3E%3C/svg%3E">
+<link rel="preload" as="image" href="img/kiriyama-v68.webp" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;900&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#0c0b0a;--bg2:#151311;--ink:#efe9de;--mute:#9d968b;--line:#2a2723;--acc:#d6402f;--serif:"Noto Serif TC",serif;--sans:"Inter","Noto Sans TC",system-ui,sans-serif;--ease:cubic-bezier(.7,0,.2,1)}
-*{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:80px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 var(--sans);overflow-x:clip}
-img{max-width:100%;display:block}
-a{color:inherit}
-p{margin:0 0 1em;max-width:62ch}
-button{font:inherit;color:inherit}
-:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
-.pad{padding-inline:max(5vw,18px)}
-.wrap{max-width:1320px;margin:0 auto}
-.lbl{font-size:13px;letter-spacing:.08em;color:var(--mute);text-transform:uppercase}
-.lbl b{color:var(--acc);font-weight:500}
+/* ==========================================================================
+   1. 3-Layer Design Tokens: Primitive -> Semantic -> Component
+   Grounded in kiriyama-v68.webp: sumi charcoal, wet slate, washi cream,
+   phoenix vermilion, and warm lantern amber.
+   ========================================================================== */
+:root {
+  color-scheme: dark;
 
-/* grain */
-body:before{content:"";position:fixed;inset:-50%;z-index:60;pointer-events:none;opacity:.06;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+  /* Primitives (hex fallbacks + calibrated oklch) */
+  --p-sumi-950: #0b0a09;
+  --p-sumi-900: #12100e;
+  --p-sumi-850: #191614;
+  --p-sumi-800: #25211d;
+  --p-washi-100: #f1ebe1;
+  --p-washi-300: #c8bfb2;
+  --p-washi-500: #91887c;
+  --p-shu-500: #d6402f;
+  --p-shu-400: #e55342;
+  --p-amber-400: #d49b54;
 
-.note{position:relative;z-index:6;background:#2a1a12;color:#f1c7b6;font-size:13px;padding:8px max(5vw,18px)}
+  /* Semantics */
+  --bg-canvas: var(--p-sumi-950);
+  --bg-surface: var(--p-sumi-900);
+  --bg-elevated: var(--p-sumi-850);
+  --ink-primary: var(--p-washi-100);
+  --ink-secondary: var(--p-washi-300);
+  --ink-muted: var(--p-washi-500);
+  --border-subtle: rgba(241, 235, 225, 0.11);
+  --border-strong: rgba(241, 235, 225, 0.24);
+  --accent: var(--p-shu-500);
+  --accent-hover: var(--p-shu-400);
+  --accent-soft: rgba(214, 64, 47, 0.14);
+  --amber: var(--p-amber-400);
 
-/* loader */
-#loader{position:fixed;inset:0;z-index:50;background:var(--bg);display:grid;place-items:center;transition:transform .9s var(--ease) .15s}
-#loader.done{transform:translateY(-101%)}
-#loader .nm{font:900 clamp(64px,16vw,220px)/1 var(--serif);display:flex;overflow:hidden}
-#loader .nm span{display:inline-block;transform:translateY(105%);animation:up .7s var(--ease) forwards}
-#loader .nm span:nth-child(2){animation-delay:.07s}#loader .nm span:nth-child(3){animation-delay:.14s}#loader .nm span:nth-child(4){animation-delay:.21s}
-#loader .nm span:last-child{color:var(--acc);animation-delay:.28s}
-@keyframes up{to{transform:none}}
+  /* Typography */
+  --font-serif: "Noto Serif TC", Georgia, serif;
+  --font-sans: "Inter", "Noto Sans TC", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
 
-/* nav */
-nav{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;align-items:center;gap:6px;padding:14px max(5vw,18px);mix-blend-mode:difference;color:#fff}
-nav.solid{mix-blend-mode:normal;background:var(--bg);border-bottom:1px solid var(--line)}
-nav .logo{font:900 22px/1 var(--serif);text-decoration:none;margin-right:auto;padding:10px 0}
-nav a.l{text-decoration:none;font-size:14px;padding:12px 10px;letter-spacing:.04em}
-nav a.l span{opacity:.6;margin-right:4px}
-nav a.l:hover,nav a.l.on{text-decoration:underline;text-underline-offset:5px}
+  /* Motion */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --dur-fast: 150ms;
+  --dur-med: 260ms;
+  --dur-slow: 600ms;
 
-/* hero */
-.hero{position:relative;height:100svh;min-height:560px;overflow:hidden;background:#000}
-.hero .lay{position:absolute;inset:0;background:url(img/kiriyama-v68.webp) 60% 40%/cover no-repeat}
-.hero .lay{animation:settle 2.6s var(--ease) both}
-@keyframes settle{from{transform:scale(1.08)}to{transform:none}}
-.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(12,11,10,.55) 0,rgba(12,11,10,0) 28%,rgba(12,11,10,0) 55%,rgba(12,11,10,.95) 100%);pointer-events:none}
-.hero .txt{position:absolute;left:0;right:0;bottom:0;z-index:2;padding-bottom:clamp(24px,4vw,48px);pointer-events:none}
-.hero h1{font:900 clamp(84px,19vw,300px)/.82 var(--serif);margin:0;letter-spacing:-.02em}
-.hero h1 i{font-style:normal;color:var(--acc)}
-.hero .row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px 40px;margin-top:18px}
-.hero .sub{font-size:clamp(16px,1.6vw,20px);max-width:34ch;color:#ddd5c8}
-.hero .cap{font-size:13px;color:var(--mute);text-align:right}
-
-/* section heads */
-.sec{padding-block:clamp(72px,10vw,150px)}
-.head{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:20px;border-bottom:1px solid var(--line);padding-bottom:18px;margin-bottom:8px}
-.head h2{font:900 clamp(44px,8vw,120px)/.9 var(--serif);margin:0}
-.filters{display:flex;flex-wrap:wrap;gap:2px}
-.filters button{background:none;border:0;min-height:44px;padding:0 10px;font-size:14px;color:var(--mute);cursor:pointer}
-.filters button.on{color:var(--ink)}
-.filters button.on:before{content:"● ";color:var(--acc);font-size:10px;vertical-align:2px}
-
-/* work grid: images shown directly */
-.list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(36px,5vw,72px) clamp(20px,3vw,40px);margin-top:clamp(28px,4vw,48px)}
-.list a{display:block;text-decoration:none}
-.list a:first-child{grid-column:1/-1}
-.list a:last-child:nth-child(even){grid-column:1/-1}
-.list .pic{aspect-ratio:16/10;overflow:hidden;border-radius:4px;background:#000}
-.list a:first-child .pic{aspect-ratio:21/9}
-.list .pic img,.list .pic .ph{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
-.list .cap{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:baseline;gap:16px;padding-top:16px;border-top:1px solid var(--line);margin-top:16px}
-.list .n{font-size:14px;color:var(--mute);font-variant-numeric:tabular-nums}
-.list h3{font:600 clamp(24px,3vw,44px)/1.1 var(--serif);margin:0;transition:color .3s}
-.list a:first-child h3{font-size:clamp(30px,4.4vw,64px)}
-.list .m{font-size:14px;color:var(--mute);text-align:right}
-.list .m em{font-style:normal;display:inline-block;margin-left:10px;padding:2px 9px;border-radius:999px;font-size:12px;border:1px solid var(--line)}
-.list .m em.warn{border-color:var(--acc);color:var(--acc)}
-@media(hover:hover){.list a:hover .pic img{transform:scale(1.03)}.list a:hover h3{color:var(--acc)}}
-.ph{display:grid;place-items:center;text-align:center;padding:20px;color:var(--mute);font-size:14px;background:repeating-linear-gradient(135deg,#1a1815 0 14px,#201d1a 14px 28px)}
-.ph strong{display:block;color:var(--ink);font:600 20px/1.3 var(--serif);margin-bottom:4px}
-
-/* about */
-.about{background:var(--bg2)}
-.state{font:600 clamp(26px,3.6vw,50px)/1.3 var(--serif);max-width:24ch;margin:28px 0 0}
-.state span{color:var(--mute)}
-.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:28px 48px;margin-top:clamp(40px,6vw,80px);border-top:1px solid var(--line);padding-top:24px}
-.cols h3{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin:0 0 12px;font-weight:500}
-.tools{list-style:none;margin:0;padding:0;columns:2;font-size:16px}
-.tools li{padding:3px 0}
-.small{font-size:14px;color:var(--mute)}
-
-/* contact */
-.contact{background:var(--acc);color:#fff}
-.contact .big{font:900 clamp(54px,12vw,190px)/.88 var(--serif);margin:20px 0 0;letter-spacing:-.02em}
-.contact .lbl,.contact .lbl b{color:rgba(255,255,255,.75)}
-.links{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:18px;margin-top:clamp(36px,5vw,64px);border-top:1px solid rgba(255,255,255,.35);padding-top:20px}
-.links div span{display:block;font-size:13px;opacity:.75}
-footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:13px;color:var(--mute);padding-block:22px}
-
-/* project page */
-.proj{padding-top:110px;padding-bottom:clamp(60px,8vw,120px)}
-.back{display:inline-flex;align-items:center;min-height:44px;color:var(--mute);text-decoration:none;font-size:14px}
-.proj h1{font:900 clamp(48px,9vw,140px)/.9 var(--serif);margin:10px 0 0;letter-spacing:-.01em}
-.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:16px 28px;margin:34px 0;padding:18px 0;border-block:1px solid var(--line)}
-.facts dt{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
-.facts dd{margin:4px 0 0;font-size:15px}
-.hero2{border-radius:4px;overflow:hidden;background:#000}
-.hero2 .ph{aspect-ratio:16/9}
-.hero2 .yt{aspect-ratio:16/9;background:#000}.hero2 .yt iframe{width:100%;height:100%;border:0;display:block}
-.ytl{display:inline-block;margin-top:10px;font-size:13px;color:var(--mute)}.ytl:hover{color:var(--acc)}
-.desc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:clamp(20px,5vw,80px);margin-top:clamp(36px,5vw,70px)}
-.desc .lead{font:600 clamp(22px,2.4vw,32px)/1.35 var(--serif)}
-.compare{position:relative;margin-top:clamp(40px,6vw,90px);border-radius:4px;overflow:hidden;background:#000;user-select:none;aspect-ratio:16/9}
-.compare img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.compare .top{clip-path:inset(0 calc(100% - var(--p,50%)) 0 0)}
-.compare .bar{position:absolute;top:0;bottom:0;left:var(--p,50%);width:2px;background:#fff;transform:translateX(-1px);pointer-events:none}
-.compare .bar:after{content:"⇆";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:44px;height:44px;border-radius:50%;background:#fff;color:#000;display:grid;place-items:center;font-size:18px}
-.compare input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
-.compare .t{position:absolute;bottom:12px;font-size:12px;letter-spacing:.08em;background:rgba(0,0,0,.6);padding:4px 10px;border-radius:999px;pointer-events:none}
-.compare .t.a{left:12px}.compare .t.b{right:12px}
-.cap2{font-size:14px;color:var(--mute);margin-top:10px}
-.steps{margin-top:clamp(28px,4vw,48px)}
-.steps h3{font-size:15px;font-weight:600;margin:0 0 4px}
-.steps .sub{font-size:14px;color:var(--mute);margin:0 0 16px}
-.steps .stage{position:relative;aspect-ratio:16/9;border-radius:4px;overflow:hidden;background:#000}
-.steps .stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .45s ease}
-.steps .stage img.on{opacity:1}
-.steps .tag{position:absolute;left:16px;top:14px;font:900 clamp(20px,2.8vw,40px)/1 var(--serif);color:#fff;text-shadow:0 2px 18px rgba(0,0,0,.55);pointer-events:none}
-.steps .tabs{display:grid;grid-template-columns:repeat(var(--n,4),minmax(0,1fr));gap:clamp(8px,1.4vw,16px);margin-top:clamp(10px,1.4vw,16px)}
-.steps button{all:unset;cursor:pointer;display:block;min-height:44px;border-top:2px solid var(--line);padding-top:10px;opacity:.55;transition:opacity .25s,border-color .25s}
-.steps button img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:3px;margin-bottom:8px}
-.steps button b{display:block;font-size:14px;font-weight:600}
-.steps button span{display:block;font-size:13px;line-height:1.55;color:var(--mute);margin-top:2px}
-.steps button.on{opacity:1;border-color:var(--acc)}
-.steps button:focus-visible{outline:2px solid var(--acc);outline-offset:4px}
-@media (max-width:640px){.steps .tabs{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.frames{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:16px;margin-top:clamp(40px,6vw,90px)}
-.frames .wide{grid-column:1/-1}
-.sh{font-size:clamp(20px,2.4vw,30px);font-weight:600;margin-top:clamp(56px,8vw,120px);letter-spacing:.02em}
-.sh+.frames{margin-top:20px}
-.credits{font-size:13px;line-height:1.8;color:var(--mute);margin-top:clamp(40px,6vw,80px);max-width:60ch}
-.frames figure{margin:0}
-.frames figcaption{font-size:14px;color:var(--mute);margin-top:8px}
-.next{display:block;margin-top:clamp(60px,8vw,120px);border-top:1px solid var(--line);padding-top:24px;text-decoration:none}
-.next b{display:block;font:900 clamp(40px,7vw,100px)/1 var(--serif);margin-top:6px;transition:color .3s}
-.next:hover b{color:var(--acc)}
-
-/* reveal + wipe */
-.rv{opacity:0;transform:translateY(40px);transition:opacity 1s var(--ease),transform 1s var(--ease)}
-.rv.in{opacity:1;transform:none}
-#wipe{position:fixed;inset:0;z-index:40;background:var(--acc);transform:translateY(101%);pointer-events:none}
-#wipe.go{animation:wipe .9s var(--ease)}
-@keyframes wipe{0%{transform:translateY(101%)}45%,55%{transform:none}100%{transform:translateY(-101%)}}
-[hidden]{display:none!important}
-
-@media(max-width:760px){
- .list{grid-template-columns:minmax(0,1fr)}
- .list a:first-child .pic{aspect-ratio:16/10}
- .list .cap{grid-template-columns:auto minmax(0,1fr)}
- .list .m{grid-column:2;text-align:left}
- .list .m em{margin-left:0;margin-right:8px}
- .head{grid-template-columns:minmax(0,1fr)}
- .desc{grid-template-columns:minmax(0,1fr)}
- .hero .cap{text-align:left}
- nav a.l span{display:none}
+  /* Component tokens */
+  --nav-bg-solid: rgba(11, 10, 9, 0.84);
+  --card-radius: 4px;
+  --pill-radius: 999px;
+  --container-max: 1320px;
+  --gutter: max(5vw, 18px);
 }
-@media(prefers-reduced-motion:reduce){
- #loader{display:none}
- .rv{opacity:1;transform:none;transition:none}
- #wipe{display:none}
- .list h3,.list .pic img{transition:none}
- .hero .lay{animation:none}
+
+@supports (color: oklch(0.5 0.1 50)) {
+  :root {
+    --p-sumi-950: oklch(0.142 0.006 55);
+    --p-sumi-900: oklch(0.172 0.007 55);
+    --p-sumi-850: oklch(0.202 0.008 55);
+    --p-sumi-800: oklch(0.248 0.01 55);
+    --p-washi-100: oklch(0.935 0.014 75);
+    --p-washi-300: oklch(0.805 0.016 70);
+    --p-washi-500: oklch(0.625 0.015 65);
+    --p-shu-500: oklch(0.575 0.205 27);
+    --p-shu-400: oklch(0.635 0.205 27);
+    --p-amber-400: oklch(0.735 0.115 72);
+  }
+}
+
+/* ==========================================================================
+   2. Base & Mobile-Native Platform Hygiene
+   ========================================================================== */
+*, *::before, *::after {
+  box-sizing: border-box;
+  min-width: 0;
+}
+
+html {
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior-y: none;
+  scroll-padding-top: 84px;
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--bg-canvas);
+  color: var(--ink-primary);
+  font: 16px/1.65 var(--font-sans);
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  color: inherit;
+}
+
+p {
+  margin: 0 0 1em;
+  max-width: 68ch;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  user-select: none;
+}
+
+button, a, input[type="range"] {
+  touch-action: manipulation;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.pad {
+  padding-inline: max(var(--gutter), env(safe-area-inset-left));
+  padding-right: max(var(--gutter), env(safe-area-inset-right));
+}
+
+.wrap {
+  max-width: var(--container-max);
+  margin: 0 auto;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  letter-spacing: 0.04em;
+  color: var(--ink-muted);
+}
+
+.eyebrow .dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent);
+  flex-shrink: 0;
+}
+
+.mono-num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/* ==========================================================================
+   3. Session-Gated Intro Loader
+   ========================================================================== */
+#loader {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background: var(--bg-canvas);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: transform 0.5s var(--ease-out), opacity 0.4s var(--ease-out);
+}
+
+#loader.done {
+  transform: translateY(-101%);
+  pointer-events: none;
+}
+
+#loader .nm {
+  font: 900 clamp(64px, 16vw, 220px)/1 var(--font-serif);
+  display: flex;
+  overflow: hidden;
+  letter-spacing: -0.02em;
+}
+
+#loader .nm span {
+  display: inline-block;
+  transform: translateY(105%);
+  animation: loaderUp 0.55s var(--ease-out) forwards;
+}
+
+#loader .nm span:nth-child(2) { animation-delay: 0.05s; }
+#loader .nm span:nth-child(3) { animation-delay: 0.1s; }
+#loader .nm span:nth-child(4) { animation-delay: 0.15s; }
+#loader .nm span:last-child {
+  color: var(--accent);
+  animation-delay: 0.2s;
+}
+
+@keyframes loaderUp {
+  to { transform: none; }
+}
+
+/* ==========================================================================
+   4. Navigation & Scroll Progress
+   ========================================================================== */
+nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding-top: calc(12px + env(safe-area-inset-top));
+  padding-bottom: 12px;
+  padding-left: max(var(--gutter), env(safe-area-inset-left));
+  padding-right: max(var(--gutter), env(safe-area-inset-right));
+  color: var(--ink-primary);
+  background: linear-gradient(180deg, rgba(11, 10, 9, 0.72) 0%, rgba(11, 10, 9, 0) 100%);
+  border-bottom: 1px solid transparent;
+  transition: background var(--dur-med) var(--ease-out), border-color var(--dur-med) var(--ease-out);
+}
+
+nav.solid {
+  background: var(--nav-bg-solid);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom-color: var(--border-subtle);
+}
+
+nav .logo {
+  font: 900 22px/1 var(--font-serif);
+  text-decoration: none;
+  margin-right: auto;
+  padding: 10px 4px 10px 0;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  letter-spacing: -0.02em;
+}
+
+nav .logo i {
+  font-style: normal;
+  color: var(--accent);
+}
+
+nav a.l {
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 500;
+  min-height: 44px;
+  padding: 0 12px;
+  display: inline-flex;
+  align-items: center;
+  border-radius: 6px;
+  color: var(--ink-secondary);
+  transition: color var(--dur-fast) var(--ease-out), background var(--dur-fast) var(--ease-out), transform var(--dur-fast) var(--ease-out);
+}
+
+nav a.l.on {
+  color: var(--ink-primary);
+  background: rgba(241, 235, 225, 0.08);
+}
+
+nav a.l:active {
+  transform: scale(0.97);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  nav a.l:hover {
+    color: var(--ink-primary);
+    background: rgba(241, 235, 225, 0.06);
+  }
+}
+
+#readProgress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  z-index: 35;
+  background: var(--accent);
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity var(--dur-fast) var(--ease-out);
+}
+
+#readProgress.active {
+  opacity: 1;
+}
+
+/* ==========================================================================
+   5. Hero Section
+   ========================================================================== */
+.hero {
+  position: relative;
+  height: 100svh;
+  min-height: 560px;
+  overflow: hidden;
+  background: #070605;
+}
+
+.hero-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 60% 40%;
+  animation: heroSettle 2.2s var(--ease-out) both;
+}
+
+@keyframes heroSettle {
+  from { transform: scale(1.06); }
+  to { transform: scale(1); }
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 22% 82%, rgba(212, 155, 84, 0.12), transparent 46%),
+    linear-gradient(180deg, rgba(11, 10, 9, 0.56) 0%, rgba(11, 10, 9, 0.06) 28%, rgba(11, 10, 9, 0.1) 52%, rgba(11, 10, 9, 0.96) 100%);
+}
+
+.hero .txt {
+  position: relative;
+  z-index: 2;
+  height: 100%;
+  display: flex;
+  align-items: flex-end;
+  padding-bottom: clamp(28px, 4.5vw, 52px);
+}
+
+.hero .txt .wrap {
+  width: 100%;
+}
+
+.hero h1 {
+  font: 900 clamp(80px, 18vw, 280px)/0.84 var(--font-serif);
+  margin: 12px 0 0;
+  letter-spacing: -0.025em;
+}
+
+.hero h1 i {
+  font-style: normal;
+  color: var(--accent);
+}
+
+.hero .row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 20px 40px;
+  margin-top: 20px;
+}
+
+.hero .sub-block {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.hero .sub {
+  font-size: clamp(16px, 1.55vw, 20px);
+  line-height: 1.55;
+  max-width: 36ch;
+  color: var(--ink-secondary);
+}
+
+.hero-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 0 18px;
+  border-radius: var(--pill-radius);
+  border: 1px solid var(--border-strong);
+  background: rgba(18, 16, 14, 0.68);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;
+  color: var(--ink-primary);
+  transition: border-color var(--dur-fast) var(--ease-out), background var(--dur-fast) var(--ease-out), transform var(--dur-fast) var(--ease-out);
+}
+
+.hero-cta:active {
+  transform: scale(0.97);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .hero-cta:hover {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+  }
+}
+
+.hero .cap {
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--ink-muted);
+  text-align: right;
+}
+
+.hero .cap strong {
+  display: block;
+  color: var(--ink-secondary);
+  font-weight: 500;
+}
+
+/* ==========================================================================
+   6. Section Headers & Filters
+   ========================================================================== */
+.sec {
+  padding-block: clamp(72px, 9.5vw, 136px);
+}
+
+.head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 20px;
+  border-bottom: 1px solid var(--border-subtle);
+  padding-bottom: 18px;
+}
+
+.head h2 {
+  font: 900 clamp(42px, 7.2vw, 112px)/0.92 var(--font-serif);
+  margin: 10px 0 0;
+  letter-spacing: -0.02em;
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.filter-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: var(--pill-radius);
+  border: 1px solid var(--border-subtle);
+  background: transparent;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--ink-muted);
+  cursor: pointer;
+  transition: color var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out), background var(--dur-fast) var(--ease-out), transform var(--dur-fast) var(--ease-out);
+}
+
+.filter-pill .cnt {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 12px;
+  opacity: 0.72;
+}
+
+.filter-pill.on {
+  color: var(--ink-primary);
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.filter-pill:active {
+  transform: scale(0.97);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .filter-pill:hover:not(.on) {
+    color: var(--ink-primary);
+    border-color: var(--border-strong);
+  }
+}
+
+/* ==========================================================================
+   7. Work Grid
+   ========================================================================== */
+.list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(36px, 5vw, 68px) clamp(20px, 3vw, 36px);
+  margin-top: clamp(28px, 4vw, 44px);
+}
+
+.list a {
+  display: block;
+  text-decoration: none;
+  border-radius: var(--card-radius);
+  transition: transform var(--dur-fast) var(--ease-out);
+}
+
+.list a:active {
+  transform: scale(0.99);
+}
+
+.list a:first-child {
+  grid-column: 1 / -1;
+}
+
+.list a:last-child:nth-child(even) {
+  grid-column: 1 / -1;
+}
+
+.list .pic {
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border-radius: var(--card-radius);
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+}
+
+.list a:first-child .pic,
+.list a:last-child:nth-child(even) .pic {
+  aspect-ratio: 21 / 9;
+}
+
+.list .pic img,
+.list .pic .ph {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.9s var(--ease-out);
+}
+
+.list .cap {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border-subtle);
+  margin-top: 14px;
+}
+
+.list .n {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 13px;
+  color: var(--ink-muted);
+}
+
+.list h3 {
+  font: 600 clamp(24px, 2.8vw, 40px)/1.15 var(--font-serif);
+  margin: 0;
+  transition: color var(--dur-fast) var(--ease-out);
+}
+
+.list a:first-child h3,
+.list a:last-child:nth-child(even) h3 {
+  font-size: clamp(28px, 4vw, 56px);
+}
+
+.list .m {
+  font-size: 14px;
+  color: var(--ink-muted);
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.list .m em {
+  font-style: normal;
+  display: inline-block;
+  margin-left: 10px;
+  padding: 2px 9px;
+  border-radius: var(--pill-radius);
+  font-size: 12px;
+  border: 1px solid var(--border-subtle);
+}
+
+.list .m em.warn {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .list a:hover .pic img {
+    transform: scale(1.025);
+  }
+  .list a:hover h3 {
+    color: var(--accent-hover);
+  }
+}
+
+.ph {
+  display: grid;
+  place-items: center;
+  text-align: center;
+  padding: 20px;
+  color: var(--ink-muted);
+  font-size: 14px;
+  background: repeating-linear-gradient(135deg, #171513 0 14px, #1e1b18 14px 28px);
+}
+
+.ph strong {
+  display: block;
+  color: var(--ink-primary);
+  font: 600 20px/1.3 var(--font-serif);
+  margin-bottom: 4px;
+}
+
+/* ==========================================================================
+   8. About Section
+   ========================================================================== */
+.about {
+  background: var(--bg-surface);
+  border-block: 1px solid var(--border-subtle);
+}
+
+.state {
+  font: 600 clamp(26px, 3.4vw, 48px)/1.32 var(--font-serif);
+  max-width: 24ch;
+  margin: 24px 0 0;
+}
+
+.state span {
+  color: var(--ink-muted);
+}
+
+.cols {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  gap: 32px 48px;
+  margin-top: clamp(40px, 6vw, 72px);
+  border-top: 1px solid var(--border-subtle);
+  padding-top: 28px;
+}
+
+.cols h3 {
+  font-size: 13px;
+  letter-spacing: 0.05em;
+  color: var(--ink-muted);
+  margin: 0 0 14px;
+  font-weight: 500;
+}
+
+.tools-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.tools-grid li {
+  padding: 6px 12px;
+  border-radius: 6px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  font-size: 14px;
+  color: var(--ink-secondary);
+}
+
+/* ==========================================================================
+   9. Contact & Footer
+   ========================================================================== */
+.contact {
+  background: var(--accent);
+  color: #fff;
+}
+
+.contact .eyebrow {
+  color: rgba(255, 255, 255, 0.82);
+}
+
+.contact .eyebrow .dot {
+  background: #fff;
+}
+
+.contact .big {
+  font: 900 clamp(54px, 11vw, 176px)/0.9 var(--font-serif);
+  margin: 20px 0 0;
+  letter-spacing: -0.025em;
+}
+
+.contact-sub {
+  margin-top: 22px;
+  font-size: clamp(16px, 1.5vw, 19px);
+  color: rgba(255, 255, 255, 0.92);
+}
+
+.links {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  gap: 20px 28px;
+  margin-top: clamp(36px, 5vw, 60px);
+  border-top: 1px solid rgba(255, 255, 255, 0.35);
+  padding-top: 22px;
+}
+
+.links .link-label {
+  display: block;
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.78);
+  margin-bottom: 4px;
+}
+
+.links .email-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.links a.contact-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-color: rgba(255, 255, 255, 0.5);
+  transition: opacity var(--dur-fast) var(--ease-out);
+}
+
+.copy-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 0 12px;
+  border-radius: var(--pill-radius);
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  background: rgba(11, 10, 9, 0.22);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background var(--dur-fast) var(--ease-out), transform var(--dur-fast) var(--ease-out);
+}
+
+.copy-btn:active {
+  transform: scale(0.96);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .links a.contact-link:hover {
+    opacity: 0.82;
+  }
+  .copy-btn:hover {
+    background: rgba(11, 10, 9, 0.42);
+  }
+}
+
+footer {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  font-size: 13px;
+  color: var(--ink-muted);
+  padding-top: 22px;
+  padding-bottom: calc(22px + env(safe-area-inset-bottom));
+}
+
+/* ==========================================================================
+   10. Project Detail Page
+   ========================================================================== */
+.proj {
+  padding-top: calc(96px + env(safe-area-inset-top));
+  padding-bottom: clamp(60px, 8vw, 120px);
+}
+
+.proj-enter {
+  animation: projEnter 220ms var(--ease-out) both;
+}
+
+@keyframes projEnter {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.back {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding-right: 12px;
+  color: var(--ink-muted);
+  text-decoration: none;
+  font-size: 14px;
+  transition: color var(--dur-fast) var(--ease-out), transform var(--dur-fast) var(--ease-out);
+}
+
+.back:active {
+  transform: scale(0.97);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .back:hover {
+    color: var(--ink-primary);
+  }
+}
+
+.proj h1 {
+  font: 900 clamp(44px, 8.2vw, 124px)/0.92 var(--font-serif);
+  margin: 12px 0 0;
+  letter-spacing: -0.02em;
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr));
+  gap: 16px 28px;
+  margin: 32px 0;
+  padding: 20px 0;
+  border-block: 1px solid var(--border-subtle);
+}
+
+.facts dt {
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  color: var(--ink-muted);
+}
+
+.facts dd {
+  margin: 4px 0 0;
+  font-size: 15px;
+  color: var(--ink-primary);
+}
+
+.hero2 {
+  border-radius: var(--card-radius);
+  overflow: hidden;
+  background: #000;
+  border: 1px solid var(--border-subtle);
+}
+
+.hero2 img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  cursor: zoom-in;
+}
+
+.hero2 .ph {
+  aspect-ratio: 16 / 9;
+}
+
+.hero2 .yt {
+  aspect-ratio: 16 / 9;
+  background: #000;
+}
+
+.hero2 .yt iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+}
+
+.ytl {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-top: 8px;
+  font-size: 13px;
+  color: var(--ink-muted);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .ytl:hover {
+    color: var(--accent-hover);
+  }
+}
+
+.desc {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  gap: clamp(20px, 5vw, 72px);
+  margin-top: clamp(36px, 5vw, 68px);
+}
+
+.desc .lead {
+  font: 600 clamp(22px, 2.3vw, 31px)/1.38 var(--font-serif);
+  color: var(--ink-primary);
+}
+
+.desc p:not(.lead) {
+  color: var(--ink-secondary);
+}
+
+/* Before/After Comparison Slider */
+.compare-wrap {
+  margin-top: clamp(40px, 6vw, 84px);
+}
+
+.compare {
+  position: relative;
+  border-radius: var(--card-radius);
+  overflow: hidden;
+  background: #000;
+  border: 1px solid var(--border-subtle);
+  user-select: none;
+  aspect-ratio: 16 / 9;
+  touch-action: pan-y;
+}
+
+.compare img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+
+.compare .top {
+  clip-path: inset(0 calc(100% - var(--p, 50%)) 0 0);
+}
+
+.compare .bar {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--p, 50%);
+  width: 2px;
+  background: rgba(255, 255, 255, 0.9);
+  transform: translateX(-1px);
+  pointer-events: none;
+}
+
+.compare .bar::after {
+  content: "⇆";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(calc(-1% * var(--px, 50)), -50%);
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #fff;
+  color: #0b0a09;
+  display: grid;
+  place-items: center;
+  font-size: 18px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.45);
+  transition: box-shadow var(--dur-fast) var(--ease-out), transform var(--dur-fast) var(--ease-out);
+}
+
+.compare input[type="range"] {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: ew-resize;
+  margin: 0;
+  touch-action: pan-y;
+}
+
+.compare input[type="range"]:focus-visible + .bar::after {
+  box-shadow: 0 0 0 3px var(--accent), 0 4px 16px rgba(0, 0, 0, 0.5);
+  transform: translate(calc(-1% * var(--px, 50)), -50%) scale(1.08);
+}
+
+.compare .t {
+  position: absolute;
+  bottom: 12px;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  background: rgba(11, 10, 9, 0.78);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  padding: 4px 10px;
+  border-radius: var(--pill-radius);
+  pointer-events: none;
+}
+
+.compare .t.a { left: 12px; }
+.compare .t.b { right: 12px; }
+
+.compare-bar-meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px 20px;
+  margin-top: 12px;
+}
+
+.cap2 {
+  font-size: 14px;
+  color: var(--ink-muted);
+}
+
+.compare-presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.preset-btn {
+  min-height: 36px;
+  padding: 0 12px;
+  border-radius: var(--pill-radius);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-elevated);
+  color: var(--ink-secondary);
+  font-size: 13px;
+  cursor: pointer;
+  transition: border-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out), background var(--dur-fast) var(--ease-out), transform var(--dur-fast) var(--ease-out);
+}
+
+.preset-btn.on {
+  border-color: var(--accent);
+  color: var(--ink-primary);
+  background: var(--accent-soft);
+}
+
+.preset-btn:active {
+  transform: scale(0.96);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .preset-btn:hover:not(.on) {
+    border-color: var(--border-strong);
+    color: var(--ink-primary);
+  }
+}
+
+/* Interactive Steps (Versions & Passes) */
+.steps {
+  margin-top: clamp(28px, 4vw, 48px);
+}
+
+.steps h3 {
+  font-size: 16px;
+  font-weight: 600;
+  margin: 0 0 4px;
+}
+
+.steps .sub {
+  font-size: 14px;
+  color: var(--ink-muted);
+  margin: 0 0 14px;
+}
+
+.steps .stage {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  border-radius: var(--card-radius);
+  overflow: hidden;
+  background: #000;
+  border: 1px solid var(--border-subtle);
+  cursor: zoom-in;
+}
+
+.steps.contain .stage {
+  aspect-ratio: 4 / 3;
+  max-height: 78vh;
+  background: #141210;
+}
+
+.steps .stage img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 0.35s var(--ease-out);
+}
+
+.steps.contain .stage img {
+  object-fit: contain;
+}
+
+.steps .stage img.on {
+  opacity: 1;
+}
+
+.steps .tag {
+  position: absolute;
+  left: 16px;
+  top: 14px;
+  z-index: 2;
+  font: 900 clamp(20px, 2.8vw, 38px)/1 var(--font-serif);
+  color: #fff;
+  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.72);
+  pointer-events: none;
+}
+
+.stage-zoom-btn {
+  position: absolute;
+  right: 12px;
+  top: 12px;
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 0 12px;
+  border-radius: var(--pill-radius);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  background: rgba(11, 10, 9, 0.76);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: var(--ink-primary);
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: border-color var(--dur-fast) var(--ease-out), background var(--dur-fast) var(--ease-out), transform var(--dur-fast) var(--ease-out);
+}
+
+.stage-zoom-btn:active {
+  transform: scale(0.96);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .stage-zoom-btn:hover {
+    border-color: var(--accent);
+    background: rgba(11, 10, 9, 0.92);
+  }
+}
+
+.steps .tabs {
+  display: grid;
+  grid-template-columns: repeat(var(--n, 4), minmax(0, 1fr));
+  gap: clamp(8px, 1.4vw, 16px);
+  margin-top: clamp(10px, 1.4vw, 16px);
+}
+
+.steps .tabs button {
+  all: unset;
+  cursor: pointer;
+  display: block;
+  min-height: 44px;
+  border-top: 2px solid var(--border-subtle);
+  padding-top: 10px;
+  opacity: 0.56;
+  user-select: none;
+  touch-action: manipulation;
+  transition: opacity var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out), transform var(--dur-fast) var(--ease-out);
+}
+
+.steps .tabs button img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: 3px;
+  margin-bottom: 8px;
+  background: var(--bg-elevated);
+}
+
+.steps.contain .tabs button img {
+  aspect-ratio: 1 / 1;
+  object-fit: contain;
+  background: #141210;
+}
+
+.steps .tabs button b {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.steps .tabs button span {
+  display: block;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--ink-muted);
+  margin-top: 2px;
+}
+
+.steps .tabs button.on {
+  opacity: 1;
+  border-color: var(--accent);
+}
+
+.steps .tabs button:active {
+  transform: scale(0.98);
+}
+
+.steps .tabs button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .steps .tabs button:hover:not(.on) {
+    opacity: 0.85;
+  }
+}
+
+@media (max-width: 640px) {
+  .steps .tabs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Character 3-Mode Breakdown Cards (白模 / 線模 / 骨架) */
+.char-showcase {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(16px, 2.4vw, 28px);
+  margin-top: 24px;
+}
+
+.char-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--card-radius);
+  padding: 16px;
+}
+
+.char-card-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 12px;
+  margin-bottom: 12px;
+}
+
+.char-card-head h3 {
+  font: 600 18px/1.25 var(--font-serif);
+  margin: 0;
+  color: var(--ink-primary);
+}
+
+.char-pills {
+  display: inline-flex;
+  gap: 4px;
+  padding: 3px;
+  border-radius: var(--pill-radius);
+  background: var(--bg-canvas);
+  border: 1px solid var(--border-subtle);
+}
+
+.char-pills button {
+  min-height: 32px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: var(--pill-radius);
+  background: transparent;
+  color: var(--ink-muted);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: color var(--dur-fast) var(--ease-out), background var(--dur-fast) var(--ease-out), transform var(--dur-fast) var(--ease-out);
+}
+
+.char-pills button.on {
+  background: var(--accent);
+  color: #fff;
+}
+
+.char-pills button:active {
+  transform: scale(0.96);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .char-pills button:hover:not(.on) {
+    color: var(--ink-primary);
+  }
+}
+
+.char-stage {
+  position: relative;
+  aspect-ratio: 1 / 1;
+  border-radius: 3px;
+  overflow: hidden;
+  background: #141210;
+  border: 1px solid var(--border-subtle);
+  cursor: zoom-in;
+}
+
+.char-stage img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  opacity: 0;
+  transition: opacity 240ms var(--ease-out);
+}
+
+.char-stage img.on {
+  opacity: 1;
+}
+
+@media (max-width: 760px) {
+  .char-showcase {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Compact Filmstrip / Contact-Sheet Sequence Grid */
+.frames.seq-grid {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr));
+  gap: 16px 12px;
+}
+
+.frames.seq-grid .frame-box {
+  aspect-ratio: 16 / 9;
+}
+
+.frames.seq-grid figcaption {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 12px;
+  color: var(--ink-muted);
+  margin-top: 6px;
+}
+
+@media (max-width: 640px) {
+  .frames.seq-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px 10px;
+  }
+}
+
+/* Large Square Character Render Grid */
+.frames.render-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px 20px;
+}
+
+.frames.render-grid .frame-box {
+  aspect-ratio: 1 / 1;
+}
+
+@media (max-width: 640px) {
+  .frames.render-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+  }
+}
+
+/* Section Headings & Grouped Assets Filter */
+.sh-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 14px 20px;
+  margin-top: clamp(56px, 8vw, 112px);
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.sh {
+  font: 600 clamp(22px, 2.6vw, 32px)/1.2 var(--font-serif);
+  margin: 0;
+  letter-spacing: 0.01em;
+}
+
+.frames {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  gap: 20px 16px;
+  margin-top: 24px;
+}
+
+.frames .wide {
+  grid-column: 1 / -1;
+}
+
+.frames figure {
+  margin: 0;
+}
+
+.frame-box {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  border-radius: var(--card-radius);
+  overflow: hidden;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  cursor: zoom-in;
+}
+
+.frames .wide .frame-box {
+  aspect-ratio: 16 / 9;
+}
+
+.frame-box.contain {
+  background: #141210;
+}
+
+.frame-box.contain img {
+  object-fit: contain;
+}
+
+.frame-box.portrait {
+  aspect-ratio: 3 / 4;
+}
+
+.frame-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.65s var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .frame-box:hover img {
+    transform: scale(1.03);
+  }
+}
+
+.frames figcaption {
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--ink-muted);
+  margin-top: 8px;
+}
+
+.credits {
+  font-size: 13px;
+  line-height: 1.8;
+  color: var(--ink-muted);
+  margin-top: clamp(44px, 6vw, 80px);
+  padding-top: 20px;
+  border-top: 1px solid var(--border-subtle);
+  max-width: 68ch;
+}
+
+.team-credits {
+  margin-top: clamp(48px, 6vw, 84px);
+  padding-top: 20px;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.team-collapse summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--ink-muted);
+  list-style: none;
+  user-select: none;
+  transition: color var(--dur-fast) var(--ease-out);
+}
+
+.team-collapse summary::-webkit-details-marker {
+  display: none;
+}
+
+.team-collapse summary::before {
+  content: "+";
+  display: inline-grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 1px solid var(--border-strong);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  line-height: 1;
+}
+
+.team-collapse[open] summary::before {
+  content: "−";
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .team-collapse summary:hover {
+    color: var(--ink-primary);
+  }
+}
+
+.team-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 40px;
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.team-list li {
+  display: grid;
+  grid-template-columns: 112px minmax(0, 1fr);
+  gap: 4px 16px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--border-subtle);
+  align-items: baseline;
+}
+
+.team-list .tm-who {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.team-list .tm-role {
+  font-size: 12px;
+  color: var(--accent);
+  letter-spacing: 0.04em;
+}
+
+.team-list .tm-name {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--ink-primary);
+}
+
+.team-list .tm-tasks {
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--ink-secondary);
+}
+
+@media (max-width: 760px) {
+  .team-list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.next {
+  display: block;
+  margin-top: clamp(56px, 8vw, 108px);
+  border-top: 1px solid var(--border-subtle);
+  padding-top: 24px;
+  text-decoration: none;
+}
+
+.next b {
+  display: block;
+  font: 900 clamp(36px, 6.5vw, 92px)/1.02 var(--font-serif);
+  margin-top: 8px;
+  transition: color var(--dur-fast) var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .next:hover b {
+    color: var(--accent-hover);
+  }
+}
+
+/* ==========================================================================
+   11. Full-Screen 3D Render Lightbox
+   ========================================================================== */
+#lightbox {
+  position: fixed;
+  inset: 0;
+  height: 100dvh;
+  z-index: 80;
+  background: rgba(8, 7, 6, 0.94);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  padding-top: env(safe-area-inset-top);
+  padding-bottom: env(safe-area-inset-bottom);
+  padding-left: env(safe-area-inset-left);
+  padding-right: env(safe-area-inset-right);
+  opacity: 0;
+  transition: opacity 180ms var(--ease-out);
+}
+
+#lightbox.open {
+  opacity: 1;
+}
+
+.lb-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px max(20px, 3vw);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.lb-counter {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 13px;
+  color: var(--ink-secondary);
+}
+
+.lb-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.lb-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: var(--pill-radius);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-elevated);
+  color: var(--ink-primary);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: border-color var(--dur-fast) var(--ease-out), background var(--dur-fast) var(--ease-out), transform var(--dur-fast) var(--ease-out);
+}
+
+.lb-btn.on {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.lb-btn:active {
+  transform: scale(0.96);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .lb-btn:hover {
+    border-color: var(--border-strong);
+  }
+}
+
+.lb-stage {
+  position: relative;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  padding: clamp(12px, 2.5vw, 32px);
+  touch-action: pan-y;
+}
+
+.lb-img-wrap {
+  position: relative;
+  max-width: 100%;
+  max-height: 100%;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  border-radius: 4px;
+}
+
+.lb-img-wrap img {
+  max-width: 100%;
+  max-height: calc(100dvh - 156px);
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  cursor: zoom-in;
+  transform: scale(1);
+  transform-origin: 50% 50%;
+  transition: transform 240ms var(--ease-out);
+  user-select: none;
+}
+
+.lb-img-wrap.zoomed img {
+  cursor: zoom-out;
+  transform: scale(2);
+}
+
+.lb-nav-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 4;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid var(--border-strong);
+  background: rgba(18, 16, 14, 0.8);
+  color: var(--ink-primary);
+  display: grid;
+  place-items: center;
+  font-size: 18px;
+  cursor: pointer;
+  transition: border-color var(--dur-fast) var(--ease-out), background var(--dur-fast) var(--ease-out), transform var(--dur-fast) var(--ease-out);
+}
+
+.lb-nav-btn.prev { left: max(12px, 2vw); }
+.lb-nav-btn.next-btn { right: max(12px, 2vw); }
+
+.lb-nav-btn:active {
+  transform: translateY(-50%) scale(0.95);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .lb-nav-btn:hover {
+    border-color: var(--accent);
+    background: var(--bg-elevated);
+  }
+}
+
+.lb-foot {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px 20px;
+  padding: 12px max(20px, 3vw);
+  border-top: 1px solid var(--border-subtle);
+  font-size: 14px;
+  color: var(--ink-secondary);
+}
+
+.lb-hint {
+  font-size: 12px;
+  color: var(--ink-muted);
+}
+
+/* ==========================================================================
+   12. Toast Notification & Scroll Reveal
+   ========================================================================== */
+#toast {
+  position: fixed;
+  left: 50%;
+  bottom: calc(20px + env(safe-area-inset-bottom));
+  z-index: 90;
+  transform: translate(-50%, 16px);
+  opacity: 0;
+  pointer-events: none;
+  padding: 10px 18px;
+  border-radius: var(--pill-radius);
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-strong);
+  color: var(--ink-primary);
+  font-size: 14px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
+  transition: opacity 200ms var(--ease-out), transform 200ms var(--ease-out);
+}
+
+#toast.show {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+.rv {
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 360ms var(--ease-out), transform 360ms var(--ease-out);
+}
+
+.rv.in {
+  opacity: 1;
+  transform: none;
+}
+
+/* ==========================================================================
+   13. Responsive & Reduced Motion
+   ========================================================================== */
+@media (max-width: 760px) {
+  .list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .list a:first-child .pic {
+    aspect-ratio: 16 / 10;
+  }
+  .list .cap {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+  .list .m {
+    grid-column: 2;
+    text-align: left;
+  }
+  .list .m em {
+    margin-left: 0;
+    margin-right: 8px;
+  }
+  .head {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .desc {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .hero .cap {
+    text-align: left;
+  }
+  .lb-nav-btn {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  #loader {
+    display: none;
+  }
+  .hero-img {
+    animation: none;
+  }
+  .rv {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .proj-enter {
+    animation: none;
+  }
+  .list h3,
+  .list .pic img,
+  .frame-box img,
+  .steps .stage img,
+  .lb-img-wrap img {
+    transition: none;
+  }
 }
 </style>
 </head>
 <body>
 
 <div id="loader" aria-hidden="true"><div class="nm"><span>P</span><span>o</span><span>k</span><span>u</span><span>.</span></div></div>
-<div id="wipe" aria-hidden="true"></div>
+<div id="readProgress" aria-hidden="true"></div>
 
-<nav>
-  <a class="logo" href="#top">Poku.</a>
-  <a class="l" href="#work" data-nav="work"><span>(01)</span>作品</a>
-  <a class="l" href="#about" data-nav="about"><span>(02)</span>關於</a>
-  <a class="l" href="#contact" data-nav="contact"><span>(03)</span>聯絡</a>
+<nav aria-label="主導覽列">
+  <a class="logo" href="#top">Poku<i>.</i></a>
+  <a class="l" href="#work" data-nav="work">作品</a>
+  <a class="l" href="#about" data-nav="about">關於</a>
+  <a class="l" href="#contact" data-nav="contact">聯絡</a>
 </nav>
 
 <main id="home">
-  <header class="hero" id="top" role="img" aria-label="戰國・霧山峠：霧中的天守、石垣與茶屋，Blender Cycles 算圖。">
-    <div class="lay"></div>
-    <div class="txt pad"><div class="wrap">
-      <div class="lbl"><b>●</b> 3D 動畫・場景・風格化算圖</div>
-      <h1>Poku<i>.</i></h1>
-      <div class="row">
-        <div class="sub">臺北城市科技大學 3D 動畫。做有空氣感的場景，也做會動的漫畫。</div>
-        <div class="cap">戰國・霧山峠<br>Blender／Cycles，2026</div>
+  <header class="hero" id="top">
+    <img class="hero-img" src="img/kiriyama-v68.webp" alt="戰國・霧山峠：霧中的天守、石垣與茶屋，Blender Cycles 算圖。" fetchpriority="high" decoding="async">
+    <div class="txt pad">
+      <div class="wrap">
+        <div class="eyebrow"><span class="dot" aria-hidden="true"></span>3D 動畫・場景・風格化算圖</div>
+        <h1>Poku<i>.</i></h1>
+        <div class="row">
+          <div class="sub-block">
+            <div class="sub">臺北城市科技大學 3D 動畫。專注寫實環境、角色建模與 NPR 風格化算圖。</div>
+            <a class="hero-cta" href="#work">查看精選作品 <span aria-hidden="true">↓</span></a>
+          </div>
+          <div class="cap">
+            <strong>戰國・霧山峠</strong>
+            Blender／Cycles，2026
+          </div>
+        </div>
       </div>
-    </div></div>
+    </div>
   </header>
 
-  <section class="sec pad" id="work"><div class="wrap">
-    <div class="lbl rv">(01) 精選作品</div>
-    <div class="head rv">
-      <h2>作品</h2>
-      <div class="filters" id="filters" role="group" aria-label="篩選作品"></div>
-    </div>
-    <div class="list" id="list"></div>
-  </div></section>
-
-  <section class="sec pad about" id="about"><div class="wrap">
-    <div class="lbl rv">(02) 關於</div>
-    <p class="state rv">我叫 Poku，念 3D 動畫。喜歡把光和霧塞進場景裡，<span>也喜歡把 3D 算成像漫畫、像水墨的樣子。</span></p>
-    <div class="cols rv">
-      <div>
-        <h3>現在在做</h3>
-        <p>跟團隊「逆雨」做同名專題《逆雨》，也在做水墨偶戲短片《墨線》，目標是投國內外動畫影展。</p>
+  <section class="sec pad" id="work">
+    <div class="wrap">
+      <div class="eyebrow rv"><span class="dot" aria-hidden="true"></span>精選作品</div>
+      <div class="head rv">
+        <h2>作品</h2>
+        <div class="filters" id="filters" role="group" aria-label="篩選作品"></div>
       </div>
-      <div>
-        <h3>工具</h3>
-        <ul class="tools"><li>Blender</li><li>Maya</li><li>Substance Painter</li><li>ZBrush</li><li>After Effects</li><li>Illustrator</li><li>Python</li></ul>
+      <div class="list" id="list"></div>
+    </div>
+  </section>
+
+  <section class="sec pad about" id="about">
+    <div class="wrap">
+      <div class="eyebrow rv"><span class="dot" aria-hidden="true"></span>關於</div>
+      <p class="state rv">我叫 Poku（張睿洋），主修 3D 動畫。<span>專注場景燈光、模組資產、角色拓樸綁定與 NPR 非寫實渲染。</span></p>
+      <div class="cols rv">
+        <div>
+          <h3>現在在做</h3>
+          <p>跟團隊「逆雨」做同名專題《逆雨》，也在做水墨偶戲短片《墨線》，目標是投國內外動畫影展。</p>
+        </div>
+        <div>
+          <h3>工具</h3>
+          <ul class="tools-grid">
+            <li>Blender</li>
+            <li>Maya</li>
+            <li>Substance Painter</li>
+            <li>ZBrush</li>
+            <li>After Effects</li>
+            <li>Illustrator</li>
+            <li>Python</li>
+          </ul>
+        </div>
       </div>
     </div>
-  </div></section>
+  </section>
 
-  <section class="sec pad contact" id="contact"><div class="wrap">
-    <div class="lbl rv">(03) 聯絡</div>
-    <p class="big rv">一起做<br>點東西。</p>
-    <p class="rv" style="margin-top:24px;font-size:18px">接 3D 場景、動畫和動態設計的案子，也在找實習機會。</p>
-    <div class="links rv">
-      <div><span>Email</span><a href="mailto:tea09150303@gmail.com">tea09150303@gmail.com</a></div>
-      <div><span>Instagram</span><a href="https://www.instagram.com/artist213x/" target="_blank" rel="noopener">@artist213x</a></div>
-      <div><span>ArtStation</span><a href="https://www.artstation.com/user-551958" target="_blank" rel="noopener">artstation.com/user-551958</a></div>
+  <section class="sec pad contact" id="contact">
+    <div class="wrap">
+      <div class="eyebrow rv"><span class="dot" aria-hidden="true"></span>聯絡</div>
+      <p class="big rv">一起做<br>點東西。</p>
+      <p class="contact-sub rv">接 3D 場景、動畫和動態設計的案子，也在找實習機會。</p>
+      <div class="links rv">
+        <div>
+          <span class="link-label">Email</span>
+          <div class="email-row">
+            <a class="contact-link" href="mailto:tea09150303@gmail.com">tea09150303@gmail.com</a>
+            <button type="button" class="copy-btn" id="copyEmailBtn" data-email="tea09150303@gmail.com">複製信箱</button>
+          </div>
+        </div>
+        <div>
+          <span class="link-label">Instagram</span>
+          <a class="contact-link" href="https://www.instagram.com/artist213x/" target="_blank" rel="noopener">@artist213x</a>
+        </div>
+        <div>
+          <span class="link-label">ArtStation</span>
+          <a class="contact-link" href="https://www.artstation.com/user-551958" target="_blank" rel="noopener">artstation.com/user-551958</a>
+        </div>
+      </div>
     </div>
-  </div></section>
+  </section>
 </main>
 
-<main id="proj" class="pad" hidden><div class="wrap proj" id="projBody"></div></main>
+<main id="proj" class="pad" hidden>
+  <div class="wrap proj" id="projBody"></div>
+</main>
 
-<footer class="pad"><span>© 2026 Poku</span><span>台北</span></footer>
+<footer class="pad">
+  <span>© 2026 Poku</span>
+  <span class="mono-num">最後更新 2026-12-19 04:43 · 台北</span>
+</footer>
+
+<div id="lightbox" role="dialog" aria-modal="true" aria-label="放大檢視算圖" hidden>
+  <div class="lb-bar">
+    <div class="lb-counter" id="lbCounter">01 / 01</div>
+    <div class="lb-actions">
+      <button type="button" class="lb-btn" id="lbZoomBtn" aria-pressed="false">2× 細節</button>
+      <button type="button" class="lb-btn" id="lbCloseBtn" aria-label="關閉放大檢視">關閉 Esc</button>
+    </div>
+  </div>
+  <div class="lb-stage" id="lbStage">
+    <button type="button" class="lb-nav-btn prev" id="lbPrevBtn" aria-label="上一張">←</button>
+    <div class="lb-img-wrap" id="lbImgWrap">
+      <img id="lbImg" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="">
+    </div>
+    <button type="button" class="lb-nav-btn next-btn" id="lbNextBtn" aria-label="下一張">→</button>
+  </div>
+  <div class="lb-foot">
+    <span id="lbCaption"></span>
+    <span class="lb-hint">← / → 切換 · Z 放大 2× · Esc 關閉</span>
+  </div>
+</div>
+
+<div id="toast" role="status" aria-live="polite"></div>
 
 <script>
-{
-const P=[
- {id:'kiriyama',cat:'場景',t:'戰國・霧山峠',y:'2026 年 11 月',yl:'完成日',tools:'Blender、Cycles、Python',role:'場景設計、模組資產、建模擺放、材質、燈光、算圖',
-  img:'img/kiriyama-v68.webp',
-  lead:'從茶屋屋簷下抬頭，看見霧裡扼住山口的大櫓門。',
-  d:['戰國末期山道上的關所兼宿場町。前景是茶屋、旅人和馬，後面是守著山口的大櫓門，想讓生活感和城砦拉出層次。','建築都是自己做的模組，先在 Kit.blend 做了 351 件，再連結進主場景擺放。大櫓門的黑漆外壁和一層層屋簷，借了戰國盔甲的片狀節奏。','從 v26 一路改到 v67：加了煙霧、旗幟、門衛、石階、馬廄和雞，光線改成側逆光，讓石垣和屋瓦的質感出來。'],
-  cmp:['img/kiriyama-clay.webp','img/kiriyama-v67.webp','白模','v67 定稿','拖拉中間的線，看白模打光和最後成品差在哪。'],
-  sec:[['製作過程',[['img/kiriyama-greybox.webp','Stage 0：Greybox'],['img/kiriyama-assembly.webp','Stage 1：Clay 資產組裝']],[
-    ['五個版本','同一個鏡頭的五個版本，點下面切換。',[
-     ['img/kiriyama-v26.webp','v26',''],
-     ['img/kiriyama-v38.webp','v38',''],
-     ['img/kiriyama-v50.webp','v50',''],
-     ['img/kiriyama-v67.webp','v67',''],['img/kiriyama-v68.webp','v68','']]],
-    ['拆開來看','同一張圖拆成四層，點下面切換。',[
-     ['img/kiriyama-wire.webp','Wireframe',''],
-     ['img/kiriyama-clay.webp','Clay',''],
-     ['img/kiriyama-ao.webp','AO',''],
-     ['img/kiriyama-v67.webp','Final','']]]]],
-   ['細節',[['img/kiriyama-crest.webp','唐破風下的鳳凰家紋，用燻黑赤銅的材質，只在凸起的稜線透出一點銅色'],['img/kiriyama-guards.webp','大櫓門口的守衛和篝火'],['img/kiriyama-stable.webp','三格馬廄和前院的雞']]],
-   ['模組資產',[['img/kiriyama-kit.webp','整套模組：大櫓門、見張櫓、木戶、茶屋和町屋',1],['img/kiriyama-teahouse.webp','峠茶屋'],['img/kiriyama-townhouses.webp','宿場町屋'],['img/kiriyama-props.webp','關所的旗幟、柵欄和小道具']]],['單件資產',[['img/solo-01-watchtower.webp','物見櫓 Watchtower'],['img/solo-02-gate.webp','關所木造大門 Checkpoint Gate'],['img/solo-03-stable.webp','馬廄 Horse Stable'],['img/solo-04-townhouse.webp','Merchant Townhouse'],['img/solo-05-inn.webp','雁木旅籠 Shukuba Gangi Inn'],['img/solo-06-bathhouse.webp','湯屋客殿 Touge Bathhouse'],['img/solo-07-kousatsuba.webp','高札場 Kousatsuba'],['img/solo-08-cart.webp','大八車 Niguruma'],['img/solo-09-kagaribi.webp','篝火盆 Kagaribi'],['img/solo-10-mitsudougu.webp','三ツ道具 Mitsudougu'],['img/solo-11-nobori.webp','幟 Nobori'],['img/solo-12-minka.webp','High Gable Minka'],['img/solo-13-blacksmith.webp','鍛冶屋 Blacksmith Workshop'],['img/solo-14-workshop.webp','Mountain Workshop'],['img/solo-15-cottage.webp','Post Cottage'],['img/solo-16-komedawara.webp','米俵 Komedawara'],['img/solo-17-kusazuri.webp','草摺板 Kusazuri']]]],
-  credits:'場景裡的武士、馬與騎手、烏鴉、雞、黑松、楓樹和鯱瓦，取自 Sketchfab 上 ggFalcon、chenchanchong、obeyjef、Lahcen.el、zixisun51、Hdjusj、Rigardas.Kusleika、mattzch、Helindu、seirogan 的模型（CC 授權），米子城懸魚取自 thank_you；地面貼圖來自 Poly Haven（CC0）。其餘建築和道具是我自己做的。'},
- {id:'seq01',cat:'動畫',t:'《逆雨》漫畫網點風短片',y:'2026',tools:'Maya',role:'Layout、著色、算圖',
-  img:'img/seq01-0100.webp',yt:'-x6nM2Ql3Cw',
-  lead:'讓 3D 畫面看起來像一頁會動的漫畫。',
-  d:['系上專題《逆雨》，用漫畫網點加描邊的著色方式，讓 3D 算出來像漫畫。','下面的格子取自其中一段 480 格的鏡頭（Seq01）。'],
-  frames:[['img/seq01-0100.webp','第 100 格：墓園遠景'],['img/seq01-0200.webp','第 200 格：玫瑰特寫']]},
- {id:'mrt',cat:'動態設計',t:'捷運車廂資訊 UI 動畫',y:'2026',tools:'Illustrator、After Effects',role:'UI 設計、動態',
-  img:'img/mrt-ui.gif',warn:'公開前要確認',
-  lead:'到站、開門、不開門，三種狀態的車廂螢幕動畫。',
-  d:['分成三站版和終點站版。','這個放在你「案子」資料夾裡，如果是接案作品，要先確認業主同意公開。']},
- {id:'molxian',cat:'開發中',t:'《墨線》',y:'製作中',tools:'待補',role:'逆雨團隊，負責項目待補',
-  ph:'等概念圖或分鏡',
-  lead:'一個有了自我意識的提線木偶，把顏色帶回黑白的世界。',
-  d:['水墨偶戲短片。現在可以先放概念圖、分鏡或風格測試，等片子完成再換成正片和預告。']},
- {id:'arcade',cat:'開發中',t:'復古街機台',y:'製作中',tools:'ZBrush、Substance Painter',role:'建模、貼圖',
-  ph:'等 blockout 截圖',
-  lead:'一台復古街機台，從 blockout 到貼圖完成。',
-  d:['做完會放轉檯和貼圖細節特寫。']}
-];
-const $=s=>document.querySelector(s);
-const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const media=(p,cls='')=>p.img?`<img src="${p.img}" alt="${p.t}" loading="lazy" class="${cls}">`:`<div class="ph ${cls}"><div><strong>${p.t}</strong>${p.ph}</div></div>`;
-P.splice(0,P.length,...P.filter(p=>['kiriyama','seq01'].includes(p.id)));
-const cats=['全部',...new Set(P.map(p=>p.cat))];
-let cur='全部';
+(() => {
+  /* ========================================================================
+     1. 作品集資料與公開清單設定
+     若要公開開發中或接案作品，只需將 ID 加入 VISIBLE_IDS 即可。
+     可選 ID: 'kiriyama', 'seq01', 'mrt', 'molxian', 'arcade'
+     ======================================================================== */
+  const VISIBLE_IDS = ['kiriyama', 'seq01'];
 
-/* reveal */
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -10% 0px'});
-const watch=()=>document.querySelectorAll('.rv:not(.in)').forEach(el=>io.observe(el));
+  const ALL_PROJECTS = [
+    {
+      id: 'kiriyama',
+      cat: '場景',
+      t: '戰國・霧山峠',
+      y: '2026 年 11 月',
+      yl: '完成日',
+      tools: 'Blender、Cycles、Python',
+      role: '場景設計、模組資產、建模擺放、材質、燈光、算圖',
+      img: 'img/kiriyama-v68.webp',
+      lead: '從茶屋屋簷下抬頭，看見霧裡扼住山口的大櫓門。',
+      d: [
+        '戰國末期山道上的關所兼宿場町。前景是茶屋、旅人和馬，後面是守著山口的大櫓門，想讓生活感和城砦拉出層次。',
+        '建築都是自己做的模組，先在 Kit.blend 做了 351 件，再連結進主場景擺放。大櫓門的黑漆外壁和一層層屋簷，借了戰國盔甲的片狀節奏。',
+        '從 v26 一路改到 v67：加了煙霧、旗幟、門衛、石階、馬廄和雞，光線改成側逆光，讓石垣和屋瓦的質感出來。'
+      ],
+      cmp: [
+        'img/kiriyama-clay.webp',
+        'img/kiriyama-v67.webp',
+        '白模',
+        'v67 定稿',
+        '拖拉中間的線或點選預設比例，比較白模打光與最後成品的材質和氛圍差異。'
+      ],
+      sec: [
+        {
+          heading: '製作過程',
+          frames: [
+            { src: 'img/kiriyama-greybox.webp', cap: 'Stage 0：Greybox' },
+            { src: 'img/kiriyama-assembly.webp', cap: 'Stage 1：Clay 資產組裝' }
+          ],
+          steps: [
+            {
+              title: '五個版本',
+              sub: '同一個鏡頭從初期布局到最終燈霧定稿的演進，點下方縮圖切換，點擊主圖可放大檢視。',
+              items: [
+                { src: 'img/kiriyama-v26.webp', label: 'v26', cap: '' },
+                { src: 'img/kiriyama-v38.webp', label: 'v38', cap: '' },
+                { src: 'img/kiriyama-v50.webp', label: 'v50', cap: '' },
+                { src: 'img/kiriyama-v67.webp', label: 'v67', cap: '' },
+                { src: 'img/kiriyama-v68.webp', label: 'v68', cap: '' }
+              ]
+            },
+            {
+              title: '拆開來看',
+              sub: '同一張構圖拆成四層檢視拓樸與光影結構，點下方縮圖切換。',
+              items: [
+                { src: 'img/kiriyama-wire.webp', label: 'Wireframe', cap: '' },
+                { src: 'img/kiriyama-clay.webp', label: 'Clay', cap: '' },
+                { src: 'img/kiriyama-ao.webp', label: 'AO', cap: '' },
+                { src: 'img/kiriyama-v67.webp', label: 'Final', cap: '' }
+              ]
+            }
+          ]
+        },
+        {
+          heading: '細節',
+          frames: [
+            { src: 'img/kiriyama-crest.webp', cap: '唐破風下的鳳凰家紋，用燻黑赤銅的材質，只在凸起的稜線透出一點銅色' },
+            { src: 'img/kiriyama-guards.webp', cap: '大櫓門口的守衛和篝火' },
+            { src: 'img/kiriyama-stable.webp', cap: '三格馬廄和前院的雞' }
+          ]
+        },
+        {
+          heading: '模組資產',
+          frames: [
+            { src: 'img/kiriyama-kit.webp', cap: '整套模組：大櫓門、見張櫓、木戶、茶屋和町屋', wide: true },
+            { src: 'img/kiriyama-teahouse.webp', cap: '峠茶屋' },
+            { src: 'img/kiriyama-townhouses.webp', cap: '宿場町屋' },
+            { src: 'img/kiriyama-props.webp', cap: '關所的旗幟、柵欄和小道具' }
+          ]
+        },
+        {
+          heading: '單件資產',
+          groupable: true,
+          frames: [
+            { src: 'img/solo-01-watchtower.webp', cap: '物見櫓 Watchtower', group: '建築' },
+            { src: 'img/solo-02-gate.webp', cap: '關所木造大門 Checkpoint Gate', group: '建築' },
+            { src: 'img/solo-03-stable.webp', cap: '馬廄 Horse Stable', group: '建築' },
+            { src: 'img/solo-04-townhouse.webp', cap: '町屋商鋪 Merchant Townhouse', group: '建築' },
+            { src: 'img/solo-05-inn.webp', cap: '雁木旅籠 Shukuba Gangi Inn', group: '建築' },
+            { src: 'img/solo-06-bathhouse.webp', cap: '湯屋客殿 Touge Bathhouse', group: '建築' },
+            { src: 'img/solo-07-kousatsuba.webp', cap: '高札場 Kousatsuba', group: '道具與構件' },
+            { src: 'img/solo-08-cart.webp', cap: '大八車 Niguruma', group: '道具與構件' },
+            { src: 'img/solo-09-kagaribi.webp', cap: '篝火盆 Kagaribi', group: '道具與構件' },
+            { src: 'img/solo-10-mitsudougu.webp', cap: '三ツ道具 Mitsudougu', group: '道具與構件' },
+            { src: 'img/solo-11-nobori.webp', cap: '幟 Nobori', group: '道具與構件' },
+            { src: 'img/solo-12-minka.webp', cap: '高切妻民家 High Gable Minka', group: '建築' },
+            { src: 'img/solo-13-blacksmith.webp', cap: '鍛冶屋 Blacksmith Workshop', group: '工坊與民居' },
+            { src: 'img/solo-14-workshop.webp', cap: '山間工坊 Mountain Workshop', group: '工坊與民居' },
+            { src: 'img/solo-15-cottage.webp', cap: '宿場小屋 Post Cottage', group: '工坊與民居' },
+            { src: 'img/solo-16-komedawara.webp', cap: '米俵 Komedawara', group: '道具與構件' },
+            { src: 'img/solo-17-kusazuri.webp', cap: '草摺板 Kusazuri', group: '道具與構件' }
+          ]
+        }
+      ],
+      credits: '場景裡的武士、馬與騎手、烏鴉、雞、黑松、楓樹和鯱瓦，取自 Sketchfab 上 ggFalcon、chenchanchong、obeyjef、Lahcen.el、zixisun51、Hdjusj、Rigardas.Kusleika、mattzch、Helindu、seirogan 的模型（CC 授權），米子城懸魚取自 thank_you；地面貼圖來自 Poly Haven（CC0）。其餘建築和道具是我自己做的。'
+    },
+    {
+      id: 'seq01',
+      cat: '動畫',
+      t: '《逆雨》漫畫網點風短片',
+      y: '2025 年 12 月',
+      yl: '完成日',
+      tools: 'Maya',
+      role: '組長・3D、2D、劇本、場景設計、建模、鏡頭、3D 材質、展場設計、骨架綁定',
+      img: 'img/rain-cover.webp',
+      yt: '-x6nM2Ql3Cw',
+      lead: '以網點著色與輪廓描邊，打造漫畫質感的 3D 動畫短片。',
+      d: [
+        '畢業專題《逆雨》採用 NPR 非寫實渲染，透過半色調網點與紅藍對比光影強化敘事張力。',
+        '擔任組長並主導 3D 角色（拓樸、綁定、材質）、場景與鏡頭，收錄完整 29 格序列與角色渲染。'
+      ],
+      sec: [
+        {
+          heading: '動畫序列',
+          compact: true,
+          frames: [
+            { src: 'img/rain-seq-01.webp', cap: '01' },
+            { src: 'img/rain-seq-02.webp', cap: '02' },
+            { src: 'img/rain-seq-03.webp', cap: '03' },
+            { src: 'img/rain-seq-04.webp', cap: '04' },
+            { src: 'img/rain-seq-05.webp', cap: '05' },
+            { src: 'img/rain-seq-06.webp', cap: '06' },
+            { src: 'img/rain-seq-07.webp', cap: '07' },
+            { src: 'img/rain-seq-08.webp', cap: '08' },
+            { src: 'img/rain-seq-09.webp', cap: '09' },
+            { src: 'img/rain-seq-10.webp', cap: '10' },
+            { src: 'img/rain-seq-11.webp', cap: '11' },
+            { src: 'img/rain-seq-12.webp', cap: '12' },
+            { src: 'img/rain-seq-13.webp', cap: '13' },
+            { src: 'img/rain-seq-14.webp', cap: '14' },
+            { src: 'img/rain-seq-15.webp', cap: '15' },
+            { src: 'img/rain-seq-16.webp', cap: '16' },
+            { src: 'img/rain-seq-17.webp', cap: '17' },
+            { src: 'img/rain-seq-18.webp', cap: '18' },
+            { src: 'img/rain-seq-19.webp', cap: '19' },
+            { src: 'img/rain-seq-20.webp', cap: '20' },
+            { src: 'img/rain-seq-21.webp', cap: '21' },
+            { src: 'img/rain-seq-22.webp', cap: '22' },
+            { src: 'img/rain-seq-23.webp', cap: '23' },
+            { src: 'img/rain-seq-24.webp', cap: '24' },
+            { src: 'img/rain-seq-25.webp', cap: '25' },
+            { src: 'img/rain-seq-26.webp', cap: '26' },
+            { src: 'img/rain-seq-27.webp', cap: '27' },
+            { src: 'img/rain-seq-28.webp', cap: '28' },
+            { src: 'img/rain-seq-29.webp', cap: '29' }
+          ]
+        },
+        {
+          heading: '劇照精選',
+          frames: [
+            { src: 'img/rain-s01-221.webp', cap: 'Seq01：墓園氛圍鏡頭' },
+            { src: 'img/rain-s01-roses.webp', cap: 'Seq01：墓碑前的玫瑰特寫' },
+            { src: 'img/rain-seq-08.webp', cap: 'Seq02：女主角與白玫瑰特寫' },
+            { src: 'img/rain-s03-321.webp', cap: 'Seq03：車內紅藍燈光對比' },
+            { src: 'img/rain-s03-811.webp', cap: 'Seq03：高潮鏡頭', wide: true }
+          ]
+        },
+        {
+          heading: '角色 3D 渲染',
+          gridClass: 'render-grid',
+          frames: [
+            { src: 'img/rain-girl-halftone-front.webp', cap: '女主角 — 正面', contain: true },
+            { src: 'img/rain-girl-halftone-3q.webp', cap: '女主角 — 45°', contain: true },
+            { src: 'img/rain-girl-halftone-side.webp', cap: '女主角 — 側面', contain: true },
+            { src: 'img/rain-girl-halftone-back.webp', cap: '女主角 — 背面', contain: true },
+            { src: 'img/rain-man-halftone-front.webp', cap: '男角色 — 正面', contain: true },
+            { src: 'img/rain-man-halftone-3q.webp', cap: '男角色 — 45°', contain: true },
+            { src: 'img/rain-man-halftone-side.webp', cap: '男角色 — 側面', contain: true },
+            { src: 'img/rain-man-halftone-back.webp', cap: '男角色 — 背面', contain: true }
+          ]
+        },
+        {
+          heading: '角色結構拆解',
+          charCards: [
+            {
+              title: '女主角',
+              items: [
+                { src: 'img/rain-girl-clay-front.webp', label: '白模' },
+                { src: 'img/rain-girl-quad-front.webp', label: '線模' },
+                { src: 'img/rain-girl-rig-front.webp', label: '骨架' }
+              ]
+            },
+            {
+              title: '男角色',
+              items: [
+                { src: 'img/rain-man-clay-front.webp', label: '白模' },
+                { src: 'img/rain-man-quad-front.webp', label: '線模' },
+                { src: 'img/rain-man-rig-front.webp', label: '骨架' }
+              ]
+            }
+          ]
+        },
+        {
+          heading: '角色設定圖',
+          frames: [
+            { src: 'img/rain-char-girl-sheet.webp', cap: '女主角設定圖（角色設定：林裕風）', contain: true },
+            { src: 'img/rain-char-man-sheet.webp', cap: '男角色設定圖（角色設定：林裕風）', contain: true }
+          ]
+        },
+        {
+          heading: '海報與展板完稿',
+          frames: [
+            { src: 'img/rain-poster-exhibit.webp', cap: '展覽宣傳海報：揭開真相', contain: true, portrait: true },
+            { src: 'img/rain-poster-main.webp', cap: '主視覺海報（華山 1914 展期：2026.5.15–5.18｜製作：王有松，有使用 AI）', contain: true, portrait: true }
+          ]
+        },
+        {
+          heading: '分鏡節選',
+          frames: [
+            { src: 'img/rain-sb-01.webp', cap: '分鏡節選 01', contain: true, portrait: true },
+            { src: 'img/rain-sb-05.webp', cap: '分鏡節選 05', contain: true, portrait: true },
+            { src: 'img/rain-sb-08.webp', cap: '分鏡節選 08', contain: true, portrait: true }
+          ]
+        }
+      ],
+      team: [
+        { role: '組員', name: '林裕風', tasks: '3D、2D、劇本、場景設計、建模、LOGO 設計、鏡頭、展場設計、角色設計' },
+        { role: '組員', name: '王有崗', tasks: '剪輯、音效、LOGO 動畫' },
+        { role: '組員', name: '王有松', tasks: '周邊設計、海報設計' },
+        { role: '組員', name: '賴重翰', tasks: '企劃書' },
+        { role: '組員', name: '陳宏岳', tasks: '展場規劃' }
+      ]
+    },
+    {
+      id: 'mrt',
+      cat: '動態設計',
+      t: '捷運車廂資訊 UI 動畫',
+      y: '2026',
+      tools: 'Illustrator、After Effects',
+      role: 'UI 設計、動態',
+      img: 'img/mrt-ui.gif',
+      warn: '公開前要確認',
+      lead: '到站、開門、不開門，三種狀態的車廂螢幕動畫。',
+      d: [
+        '分成三站版和終點站版。',
+        '這個放在你「案子」資料夾裡，如果是接案作品，要先確認業主同意公開。'
+      ]
+    },
+    {
+      id: 'molxian',
+      cat: '開發中',
+      t: '《墨線》',
+      y: '製作中',
+      tools: '待補',
+      role: '逆雨團隊，負責項目待補',
+      ph: '等概念圖或分鏡',
+      lead: '一個有了自我意識的提線木偶，把顏色帶回黑白的世界。',
+      d: [
+        '水墨偶戲短片。現在可以先放概念圖、分鏡或風格測試，等片子完成再換成正片和預告。'
+      ]
+    },
+    {
+      id: 'arcade',
+      cat: '開發中',
+      t: '復古街機台',
+      y: '製作中',
+      tools: 'ZBrush、Substance Painter',
+      role: '建模、貼圖',
+      ph: '等 blockout 截圖',
+      lead: '一台復古街機台，從 blockout 到貼圖完成。',
+      d: [
+        '做完會放轉檯和貼圖細節特寫。'
+      ]
+    }
+  ];
 
-/* list */
-function list(){
- $('#filters').innerHTML=cats.map(c=>`<button type="button" aria-pressed="${c===cur}" class="${c===cur?'on':''}" data-c="${c}">${c}</button>`).join('');
- $('#list').innerHTML=P.filter(p=>cur==='全部'||p.cat===cur).map((p,i)=>`<a href="#p-${p.id}" class="rv">
-  <div class="pic">${media(p)}</div>
-  <div class="cap"><span class="n">${String(i+1).padStart(2,'0')}</span><h3>${p.t}</h3>
-  <span class="m">${p.cat}・${p.y}${p.warn?`<em class="warn">${p.warn}</em>`:''}</span></div></a>`).join('');
- watch();
-}
-$('#filters').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cur=b.dataset.c;list()});
+  const P = ALL_PROJECTS.filter((p) => VISIBLE_IDS.includes(p.id));
+  const $ = (s) => document.querySelector(s);
+  const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+  const esc = (str) => String(str)
+    .replaceAll('&', '&amp;')
+    .replaceAll('<', '&lt;')
+    .replaceAll('>', '&gt;')
+    .replaceAll('"', '&quot;');
 
-/* project page */
-function proj(p){
- const i=P.indexOf(p),n=P[(i+1)%P.length];
- const f=[['分類',p.cat],[p.yl||'年份',p.y],['工具',p.tools],['負責',p.role]];
- $('#projBody').innerHTML=`<a class="back" href="#work">← 回到作品</a>
- <div class="lbl">(${String(i+1).padStart(2,'0')}) ${p.cat}</div>
- <h1>${p.t}</h1>
- <dl class="facts">${f.map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl>
- <div class="hero2 rv">${p.yt?`<div class="yt"><iframe src="https://www.youtube-nocookie.com/embed/${p.yt}?rel=0" title="${p.t}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe></div><a class="ytl" href="https://www.youtube.com/watch?v=${p.yt}" target="_blank" rel="noopener">在 YouTube 上看 ↗</a>`:media(p)}</div>
- <div class="desc"><p class="lead rv">${p.lead}</p><div class="rv">${p.d.map(x=>`<p>${x}</p>`).join('')}</div></div>
- ${p.cmp?`<div class="compare rv" style="--p:50%"><img src="${p.cmp[1]}" alt="${p.cmp[3]}"><img class="top" src="${p.cmp[0]}" alt="${p.cmp[2]}"><div class="bar"></div><span class="t a">${p.cmp[2]}</span><span class="t b">${p.cmp[3]}</span><input type="range" min="0" max="100" value="50" aria-label="比較 ${p.cmp[2]} 和 ${p.cmp[3]}"></div><div class="cap2">${p.cmp[4]}</div>`:''}
- ${p.frames?`<div class="frames">${p.frames.map(([s,c])=>`<figure class="rv"><img src="${s}" alt="${c}" loading="lazy"><figcaption>${c}</figcaption></figure>`).join('')}</div>`:''}
- ${p.sec?p.sec.map(([h,xs,st])=>`<h2 class="sh rv">${h}</h2>${st?st.map(([t,sub,it])=>`<div class="steps rv"><h3>${t}</h3><p class="sub">${sub}</p><div class="stage">${it.map(([src,l],k)=>`<img class="${k==it.length-1?'on':''}" src="${src}" alt="${t}：${l}" loading="lazy">`).join('')}<span class="tag">${it[it.length-1][1]}</span></div><div class="tabs" role="tablist" style="--n:${it.length}">${it.map(([src,l,c],k)=>`<button role="tab" class="${k==it.length-1?'on':''}" aria-selected="${k==it.length-1}" data-k="${k}"><img src="${src}" alt="" loading="lazy"><b>${l}</b>${c?`<span>${c}</span>`:''}</button>`).join('')}</div></div>`).join(''):''}${xs.length?`<div class="frames">${xs.map(([src,c,w])=>`<figure class="rv${w?' wide':''}"><img src="${src}" alt="${c}" loading="lazy"><figcaption>${c}</figcaption></figure>`).join('')}</div>`:''}`).join(''):''}
- ${p.credits?`<p class="credits rv">${p.credits}</p>`:''}
-  <a class="next" href="#p-${n.id}"><span class="lbl">下一件作品</span><b>${n.t} →</b></a>`;
- const c=$('#projBody .compare');
- if(c){const r=c.querySelector('input');r.addEventListener('input',()=>c.style.setProperty('--p',r.value+'%'))}
- document.querySelectorAll('#projBody .steps').forEach(w=>{const ims=w.querySelectorAll('.stage img'),bs=w.querySelectorAll('.tabs button'),tag=w.querySelector('.tag');
-  const go=k=>{ims.forEach((x,j)=>x.classList.toggle('on',j==k));bs.forEach((b,j)=>{b.classList.toggle('on',j==k);b.setAttribute('aria-selected',j==k)});tag.textContent=bs[k].querySelector('b').textContent};
-  bs.forEach((b,k)=>{b.addEventListener('click',()=>go(k));b.addEventListener('keydown',e=>{const d=e.key=='ArrowRight'?1:e.key=='ArrowLeft'?-1:0;if(d){e.preventDefault();const n=(k+d+bs.length)%bs.length;bs[n].focus();go(n)}})})});
-}
+  const media = (p, cls = '') =>
+    p.img
+      ? `<img src="${esc(p.img)}" alt="${esc(p.t)}" loading="lazy" decoding="async" class="${cls}">`
+      : `<div class="ph ${cls}"><div><strong>${esc(p.t)}</strong>${esc(p.ph || '')}</div></div>`;
 
-/* router with wipe */
-let first=true;
-function show(){
- const h=location.hash.slice(1);
- const p=h.startsWith('p-')&&P.find(x=>'p-'+x.id===h);
- $('#home').hidden=!!p;$('#proj').hidden=!p;
- if(p){proj(p);scrollTo(0,0)}
- else if(h){const el=document.getElementById(h);el&&el.scrollIntoView()}
- else scrollTo(0,0);
- document.querySelectorAll('[data-nav]').forEach(a=>a.classList.toggle('on',a.dataset.nav===h));
- watch();
-}
-let prevProj=false;
-function route(){
- const isProj=location.hash.startsWith('#p-');
- const need=!first&&!RM&&(isProj||prevProj);
- prevProj=isProj;first=false;
- if(!need){show();return}
- const w=$('#wipe');w.classList.remove('go');void w.offsetWidth;w.classList.add('go');
- setTimeout(show,420);
-}
-list();route();
-addEventListener('hashchange',route);
+  const cats = ['全部', ...new Set(P.map((p) => p.cat))];
+  let curCat = '全部';
 
-/* loader */
-const L=$('#loader');
-if(RM)L.remove();
-else{setTimeout(()=>L.classList.add('done'),1100);L.addEventListener('transitionend',()=>L.remove());L.addEventListener('click',()=>L.classList.add('done'))}
-}
+  /* ========================================================================
+     2. Scroll Reveal Observer
+     ======================================================================== */
+  const io = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in');
+          io.unobserve(entry.target);
+        }
+      });
+    },
+    { rootMargin: '100px 0px 100px 0px' }
+  );
 
-const navEl=document.querySelector('nav');const solid=()=>navEl.classList.toggle('solid',scrollY>40||!$('#proj').hidden);addEventListener('scroll',solid,{passive:true});addEventListener('hashchange',()=>setTimeout(solid,50));setTimeout(solid,0);
+  const revealAll = () => {
+    document.querySelectorAll('.rv:not(.in)').forEach((el) => {
+      el.classList.add('in');
+      io.unobserve(el);
+    });
+  };
+
+  const watchReveals = () => {
+    document.querySelectorAll('.rv:not(.in)').forEach((el) => {
+      if (RM) el.classList.add('in');
+      else io.observe(el);
+    });
+  };
+
+  /* ========================================================================
+     3. Toast Helper & Copy Email
+     ======================================================================== */
+  let toastTimer = null;
+  function showToast(msg) {
+    const t = $('#toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => t.classList.remove('show'), 2400);
+  }
+
+  const copyBtn = $('#copyEmailBtn');
+  if (copyBtn) {
+    copyBtn.addEventListener('click', async () => {
+      const email = copyBtn.dataset.email || '';
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(email);
+        } else {
+          throw new Error('Clipboard unavailable');
+        }
+      } catch {
+        const tmp = document.createElement('textarea');
+        tmp.value = email;
+        tmp.setAttribute('readonly', '');
+        tmp.style.position = 'fixed';
+        tmp.style.opacity = '0';
+        document.body.appendChild(tmp);
+        tmp.select();
+        document.execCommand('copy');
+        tmp.remove();
+      }
+      showToast(`已複製 ${email}`);
+    });
+  }
+
+  /* ========================================================================
+     4. Home Work Grid
+     ======================================================================== */
+  function renderList() {
+    $('#filters').innerHTML = cats
+      .map((c) => {
+        const count = c === '全部' ? P.length : P.filter((x) => x.cat === c).length;
+        return `<button type="button" class="filter-pill${c === curCat ? ' on' : ''}" aria-pressed="${c === curCat}" data-c="${esc(c)}">${esc(c)} <span class="cnt">${count}</span></button>`;
+      })
+      .join('');
+
+    const filtered = P.filter((p) => curCat === '全部' || p.cat === curCat);
+    $('#list').innerHTML = filtered
+      .map(
+        (p, i) => `<a href="#p-${esc(p.id)}" class="rv">
+          <div class="pic">${media(p)}</div>
+          <div class="cap">
+            <span class="n">${String(i + 1).padStart(2, '0')}</span>
+            <h3>${esc(p.t)}</h3>
+            <span class="m">${esc(p.cat)}・${esc(p.y)}${p.warn ? `<em class="warn">${esc(p.warn)}</em>` : ''}</span>
+          </div>
+        </a>`
+      )
+      .join('');
+
+    watchReveals();
+  }
+
+  $('#filters').addEventListener('click', (e) => {
+    const btn = e.target.closest('button[data-c]');
+    if (!btn) return;
+    curCat = btn.dataset.c;
+    renderList();
+  });
+
+  /* ========================================================================
+     5. Full-Screen 3D Render Lightbox
+     ======================================================================== */
+  const lb = $('#lightbox');
+  const lbImg = $('#lbImg');
+  const lbImgWrap = $('#lbImgWrap');
+  const lbCounter = $('#lbCounter');
+  const lbCaption = $('#lbCaption');
+  const lbZoomBtn = $('#lbZoomBtn');
+  const lbCloseBtn = $('#lbCloseBtn');
+  const lbPrevBtn = $('#lbPrevBtn');
+  const lbNextBtn = $('#lbNextBtn');
+  const lbStage = $('#lbStage');
+
+  let lbItems = [];
+  let lbIndex = 0;
+  let lbZoomed = false;
+  let lbTriggerEl = null;
+
+  function setLbZoom(zoomed, originX = 50, originY = 50) {
+    lbZoomed = zoomed;
+    lbImg.style.transformOrigin = `${originX}% ${originY}%`;
+    lbImgWrap.classList.toggle('zoomed', zoomed);
+    lbZoomBtn.classList.toggle('on', zoomed);
+    lbZoomBtn.setAttribute('aria-pressed', String(zoomed));
+    lbZoomBtn.textContent = zoomed ? '1× 原比例' : '2× 細節';
+  }
+
+  function updateLbView() {
+    const item = lbItems[lbIndex];
+    if (!item) return;
+    setLbZoom(false);
+    lbImg.src = item.src;
+    lbImg.alt = item.cap || '';
+    lbCounter.textContent = `${String(lbIndex + 1).padStart(2, '0')} / ${String(lbItems.length).padStart(2, '0')}`;
+    lbCaption.textContent = item.cap || '';
+    const multi = lbItems.length > 1;
+    lbPrevBtn.hidden = !multi;
+    lbNextBtn.hidden = !multi;
+  }
+
+  function collectProjectImages() {
+    const raw = [];
+    const body = $('#projBody');
+    if (!body) return raw;
+    body.querySelectorAll('[data-lb-src]').forEach((el) => {
+      const src = el.dataset.lbSrc;
+      if (!src) return;
+      if (!raw.some((x) => x.src === src)) {
+        raw.push({ src, cap: el.dataset.lbCap || '' });
+      }
+    });
+    return raw;
+  }
+
+  function openLightbox(src, triggerEl) {
+    lbItems = collectProjectImages();
+    if (!lbItems.length) return;
+    const found = lbItems.findIndex((x) => x.src === src);
+    lbIndex = found >= 0 ? found : 0;
+    lbTriggerEl = triggerEl || document.activeElement;
+    updateLbView();
+    lb.hidden = false;
+    document.body.style.overflow = 'hidden';
+    requestAnimationFrame(() => {
+      lb.classList.add('open');
+      lbCloseBtn.focus();
+    });
+  }
+
+  const EMPTY_IMG = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7';
+
+  function closeLightbox() {
+    if (lb.hidden) return;
+    lb.classList.remove('open');
+    setLbZoom(false);
+    lb.hidden = true;
+    lbImg.src = EMPTY_IMG;
+    document.body.style.overflow = '';
+    if (lbTriggerEl && typeof lbTriggerEl.focus === 'function') {
+      lbTriggerEl.focus();
+    }
+    lbTriggerEl = null;
+  }
+
+  function stepLightbox(delta) {
+    if (lbItems.length <= 1) return;
+    lbIndex = (lbIndex + delta + lbItems.length) % lbItems.length;
+    updateLbView();
+  }
+
+  lbCloseBtn.addEventListener('click', closeLightbox);
+  lbPrevBtn.addEventListener('click', () => stepLightbox(-1));
+  lbNextBtn.addEventListener('click', () => stepLightbox(1));
+
+  lbZoomBtn.addEventListener('click', () => setLbZoom(!lbZoomed));
+
+  lbImg.addEventListener('click', (e) => {
+    e.stopPropagation();
+    if (lbZoomed) {
+      setLbZoom(false);
+      return;
+    }
+    const rect = lbImg.getBoundingClientRect();
+    const ox = Math.max(0, Math.min(100, ((e.clientX - rect.left) / rect.width) * 100));
+    const oy = Math.max(0, Math.min(100, ((e.clientY - rect.top) / rect.height) * 100));
+    setLbZoom(true, ox, oy);
+  });
+
+  lbImg.addEventListener('mousemove', (e) => {
+    if (!lbZoomed) return;
+    const rect = lbImgWrap.getBoundingClientRect();
+    const ox = Math.max(0, Math.min(100, ((e.clientX - rect.left) / rect.width) * 100));
+    const oy = Math.max(0, Math.min(100, ((e.clientY - rect.top) / rect.height) * 100));
+    lbImg.style.transformOrigin = `${ox}% ${oy}%`;
+  });
+
+  lbStage.addEventListener('click', (e) => {
+    if (e.target === lbStage) closeLightbox();
+  });
+
+  // Mobile swipe navigation inside Lightbox
+  let touchStartX = 0;
+  let touchStartY = 0;
+  lbStage.addEventListener(
+    'touchstart',
+    (e) => {
+      if (e.touches.length !== 1) return;
+      touchStartX = e.touches[0].clientX;
+      touchStartY = e.touches[0].clientY;
+    },
+    { passive: true }
+  );
+  lbStage.addEventListener(
+    'touchend',
+    (e) => {
+      if (lbZoomed || e.changedTouches.length !== 1) return;
+      const dx = e.changedTouches[0].clientX - touchStartX;
+      const dy = e.changedTouches[0].clientY - touchStartY;
+      if (Math.abs(dx) >= 48 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+        stepLightbox(dx < 0 ? 1 : -1);
+      }
+    },
+    { passive: true }
+  );
+
+  document.addEventListener('keydown', (e) => {
+    if (lb.hidden) return;
+    if (e.key === 'Escape') {
+      e.preventDefault();
+      closeLightbox();
+    } else if (e.key === 'ArrowRight') {
+      e.preventDefault();
+      stepLightbox(1);
+    } else if (e.key === 'ArrowLeft') {
+      e.preventDefault();
+      stepLightbox(-1);
+    } else if (e.key === 'z' || e.key === 'Z') {
+      e.preventDefault();
+      setLbZoom(!lbZoomed);
+    }
+  });
+
+  /* ========================================================================
+     6. Project Detail Renderer
+     ======================================================================== */
+  function renderFramesHtml(frames) {
+    return frames
+      .map(
+        (f) => `<figure class="rv${f.wide ? ' wide' : ''}" data-group="${esc(f.group || '')}">
+          <div class="frame-box${f.contain ? ' contain' : ''}${f.portrait ? ' portrait' : ''}" role="button" tabindex="0" data-lb-src="${esc(f.src)}" data-lb-cap="${esc(f.cap)}" aria-label="放大檢視：${esc(f.cap)}">
+            <img src="${esc(f.src)}" alt="${esc(f.cap)}" loading="lazy" decoding="async">
+          </div>
+          <figcaption>${esc(f.cap)}</figcaption>
+        </figure>`
+      )
+      .join('');
+  }
+
+  function renderProject(p) {
+    const i = P.indexOf(p);
+    const nextProj = P[(i + 1) % P.length];
+    const facts = [
+      ['分類', p.cat],
+      [p.yl || '年份', p.y],
+      ['工具', p.tools],
+      ['負責', p.role]
+    ];
+
+    const heroMedia = p.yt
+      ? `<div class="yt"><iframe src="https://www.youtube-nocookie.com/embed/${esc(p.yt)}?rel=0" title="${esc(p.t)}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe></div><a class="ytl" href="https://www.youtube.com/watch?v=${esc(p.yt)}" target="_blank" rel="noopener">在 YouTube 上看 ↗</a>`
+      : p.img
+        ? `<div data-lb-src="${esc(p.img)}" data-lb-cap="${esc(p.t)} — ${esc(p.lead)}" role="button" tabindex="0" aria-label="放大檢視主圖：${esc(p.t)}"><img src="${esc(p.img)}" alt="${esc(p.t)}" decoding="async"></div>`
+        : media(p);
+
+    const compareHtml = p.cmp
+      ? `<div class="compare-wrap rv">
+          <div class="compare" style="--p:50%;--px:50">
+            <img src="${esc(p.cmp[1])}" alt="${esc(p.cmp[3])}">
+            <img class="top" src="${esc(p.cmp[0])}" alt="${esc(p.cmp[2])}">
+            <input type="range" min="0" max="100" value="50" aria-label="比較 ${esc(p.cmp[2])} 和 ${esc(p.cmp[3])}">
+            <div class="bar"></div>
+            <span class="t a">${esc(p.cmp[2])}</span>
+            <span class="t b">${esc(p.cmp[3])}</span>
+          </div>
+          <div class="compare-bar-meta">
+            <div class="cap2">${esc(p.cmp[4])}</div>
+            <div class="compare-presets" role="group" aria-label="快速切換對比比例">
+              <button type="button" class="preset-btn" data-val="100">${esc(p.cmp[2])} 100%</button>
+              <button type="button" class="preset-btn on" data-val="50">對半 50%</button>
+              <button type="button" class="preset-btn" data-val="0">成品 100%</button>
+            </div>
+          </div>
+        </div>`
+      : '';
+
+    const topFramesHtml = p.frames ? `<div class="frames">${renderFramesHtml(p.frames)}</div>` : '';
+
+    const sectionsHtml = p.sec
+      ? p.sec
+          .map((sec, secIdx) => {
+            const stepsHtml = (sec.steps || [])
+              .map((st) => {
+                const lastIdx = st.items.length - 1;
+                return `<div class="steps rv${st.contain ? ' contain' : ''}">
+                  <h3>${esc(st.title)}</h3>
+                  <p class="sub">${esc(st.sub)}</p>
+                  <div class="stage" role="button" tabindex="0" aria-label="點擊放大檢視 ${esc(st.title)}">
+                    ${st.items
+                      .map(
+                        (it, k) => `<img class="${k === lastIdx ? 'on' : ''}" src="${esc(it.src)}" alt="${esc(st.title)}：${esc(it.label)}" data-lb-src="${esc(it.src)}" data-lb-cap="${esc(st.title)} — ${esc(it.label)}" loading="lazy" decoding="async">`
+                      )
+                      .join('')}
+                    <span class="tag">${esc(st.items[lastIdx].label)}</span>
+                    <button type="button" class="stage-zoom-btn" aria-label="放大檢視目前圖層">放大檢視</button>
+                  </div>
+                  <div class="tabs" role="tablist" style="--n:${st.items.length}">
+                    ${st.items
+                      .map(
+                        (it, k) => `<button type="button" role="tab" class="${k === lastIdx ? 'on' : ''}" aria-selected="${k === lastIdx}" data-k="${k}">
+                          <img src="${esc(it.src)}" alt="" loading="lazy" decoding="async">
+                          <b>${esc(it.label)}</b>
+                          ${it.cap ? `<span>${esc(it.cap)}</span>` : ''}
+                        </button>`
+                      )
+                      .join('')}
+                  </div>
+                </div>`;
+              })
+              .join('');
+
+            const charCardsHtml =
+              sec.charCards && sec.charCards.length
+                ? `<div class="char-showcase rv">
+                    ${sec.charCards
+                      .map(
+                        (cc) => {
+                          const def = typeof cc.defaultIdx === 'number' ? cc.defaultIdx : 0;
+                          return `<div class="char-card">
+                          <div class="char-card-head">
+                            <h3>${esc(cc.title)}</h3>
+                            <div class="char-pills" role="tablist" aria-label="${esc(cc.title)} 檢視模式">
+                              ${cc.items
+                                .map(
+                                  (it, k) => `<button type="button" role="tab" class="${k === def ? 'on' : ''}" aria-selected="${k === def}" data-k="${k}">${esc(it.label)}</button>`
+                                )
+                                .join('')}
+                            </div>
+                          </div>
+                          <div class="char-stage" role="button" tabindex="0" aria-label="點擊放大檢視 ${esc(cc.title)}">
+                            ${cc.items
+                              .map(
+                                (it, k) => `<img class="${k === def ? 'on' : ''}" src="${esc(it.src)}" alt="${esc(cc.title)}：${esc(it.label)}" data-lb-src="${esc(it.src)}" data-lb-cap="${esc(cc.title)} — ${esc(it.label)}" loading="lazy" decoding="async">`
+                              )
+                              .join('')}
+                            <button type="button" class="stage-zoom-btn" aria-label="放大檢視目前圖層">放大檢視</button>
+                          </div>
+                        </div>`;
+                        }
+                      )
+                      .join('')}
+                  </div>`
+                : '';
+
+            let groupFilterHtml = '';
+            if (sec.groupable && sec.frames && sec.frames.length) {
+              const groupOrder = sec.groups || ['全部', '建築', '工坊與民居', '道具與構件'];
+              groupFilterHtml = `<div class="filters asset-filters" data-target="assetGrid-${secIdx}" role="group" aria-label="篩選${esc(sec.heading)}類別">
+                ${groupOrder
+                  .map((g) => {
+                    const cnt = g === '全部' ? sec.frames.length : sec.frames.filter((x) => x.group === g).length;
+                    return `<button type="button" class="filter-pill${g === '全部' ? ' on' : ''}" aria-pressed="${g === '全部'}" data-asset-group="${esc(g)}">${esc(g)} <span class="cnt">${cnt}</span></button>`;
+                  })
+                  .join('')}
+              </div>`;
+            }
+
+            const framesGridHtml =
+              sec.frames && sec.frames.length
+                ? `<div class="frames${sec.compact ? ' seq-grid' : ''}${sec.gridClass ? ' ' + sec.gridClass : ''}" id="assetGrid-${secIdx}">${renderFramesHtml(sec.frames)}</div>`
+                : '';
+
+            return `<div class="sh-row rv">
+              <h2 class="sh">${esc(sec.heading)}</h2>
+              ${groupFilterHtml}
+            </div>
+            ${stepsHtml}
+            ${charCardsHtml}
+            ${framesGridHtml}`;
+          })
+          .join('')
+      : '';
+
+    const projBody = $('#projBody');
+    projBody.classList.remove('proj-enter');
+    projBody.innerHTML = `
+      <a class="back" href="#work">← 回到作品</a>
+      <div class="eyebrow"><span class="dot" aria-hidden="true"></span>${esc(p.cat)}</div>
+      <h1>${esc(p.t)}</h1>
+      <dl class="facts">${facts.map(([a, b]) => `<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join('')}</dl>
+      <div class="hero2 rv">${heroMedia}</div>
+      <div class="desc">
+        <p class="lead rv">${esc(p.lead)}</p>
+        <div class="rv">${p.d.map((x) => `<p>${esc(x)}</p>`).join('')}</div>
+      </div>
+      ${compareHtml}
+      ${topFramesHtml}
+      ${sectionsHtml}
+      ${p.team ? `<section class="team-credits rv"><details class="team-collapse"><summary>其他團隊成員（${p.team.length} 位協作者）</summary><ul class="team-list">${p.team.map((m) => `<li><div class="tm-who"><span class="tm-role">${esc(m.role)}</span><span class="tm-name">${esc(m.name)}</span></div><div class="tm-tasks">${esc(m.tasks)}</div></li>`).join('')}</ul></details></section>` : ''}
+      ${p.credits ? `<p class="credits rv">${esc(p.credits)}</p>` : ''}
+      <a class="next" href="#p-${esc(nextProj.id)}">
+        <span class="eyebrow"><span class="dot" aria-hidden="true"></span>下一件作品</span>
+        <b>${esc(nextProj.t)} →</b>
+      </a>
+    `;
+
+    if (!RM) {
+      void projBody.offsetWidth;
+      projBody.classList.add('proj-enter');
+    }
+
+    // Wire Before/After Slider & Presets
+    const cmpEl = projBody.querySelector('.compare');
+    if (cmpEl) {
+      const range = cmpEl.querySelector('input[type="range"]');
+      const presets = projBody.querySelectorAll('.compare-presets .preset-btn');
+      const applyCmpVal = (val) => {
+        const num = Number(val);
+        cmpEl.style.setProperty('--p', `${num}%`);
+        cmpEl.style.setProperty('--px', String(num));
+        range.value = String(num);
+        presets.forEach((b) => b.classList.toggle('on', Number(b.dataset.val) === num));
+      };
+      range.addEventListener('input', () => applyCmpVal(range.value));
+      presets.forEach((b) => b.addEventListener('click', () => applyCmpVal(b.dataset.val)));
+    }
+
+    // Wire Version & Pass Stepper Tabs + Stage Click to Lightbox
+    projBody.querySelectorAll('.steps').forEach((wrap) => {
+      const stage = wrap.querySelector('.stage');
+      const imgs = wrap.querySelectorAll('.stage img');
+      const tabs = wrap.querySelectorAll('.tabs button');
+      const tag = wrap.querySelector('.tag');
+      const zoomBtn = wrap.querySelector('.stage-zoom-btn');
+
+      const go = (k) => {
+        imgs.forEach((img, j) => img.classList.toggle('on', j === k));
+        tabs.forEach((btn, j) => {
+          btn.classList.toggle('on', j === k);
+          btn.setAttribute('aria-selected', String(j === k));
+        });
+        tag.textContent = tabs[k].querySelector('b').textContent;
+      };
+
+      tabs.forEach((btn, k) => {
+        btn.addEventListener('click', () => go(k));
+        btn.addEventListener('keydown', (e) => {
+          const dir = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+          if (!dir) return;
+          e.preventDefault();
+          const nextIdx = (k + dir + tabs.length) % tabs.length;
+          tabs[nextIdx].focus();
+          go(nextIdx);
+        });
+      });
+
+      const openCurrentStage = (trigger) => {
+        const activeImg = wrap.querySelector('.stage img.on');
+        if (activeImg) openLightbox(activeImg.dataset.lbSrc, trigger);
+      };
+
+      stage.addEventListener('click', (e) => {
+        if (e.target.closest('.stage-zoom-btn')) {
+          e.stopPropagation();
+          openCurrentStage(zoomBtn);
+          return;
+        }
+        openCurrentStage(stage);
+      });
+      stage.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          openCurrentStage(stage);
+        }
+      });
+    });
+
+    // Wire Character 3-Mode Breakdown Cards (白模 / 線模 / 骨架)
+    projBody.querySelectorAll('.char-card').forEach((card) => {
+      const stage = card.querySelector('.char-stage');
+      const imgs = card.querySelectorAll('.char-stage img');
+      const pills = card.querySelectorAll('.char-pills button');
+      const zoomBtn = card.querySelector('.stage-zoom-btn');
+
+      const go = (k) => {
+        imgs.forEach((img, j) => img.classList.toggle('on', j === k));
+        pills.forEach((btn, j) => {
+          btn.classList.toggle('on', j === k);
+          btn.setAttribute('aria-selected', String(j === k));
+        });
+      };
+
+      pills.forEach((btn, k) => {
+        btn.addEventListener('click', () => go(k));
+        btn.addEventListener('keydown', (e) => {
+          const dir = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+          if (!dir) return;
+          e.preventDefault();
+          const nextIdx = (k + dir + pills.length) % pills.length;
+          pills[nextIdx].focus();
+          go(nextIdx);
+        });
+      });
+
+      const openCurrentStage = (trigger) => {
+        const activeImg = card.querySelector('.char-stage img.on');
+        if (activeImg) openLightbox(activeImg.dataset.lbSrc, trigger);
+      };
+
+      stage.addEventListener('click', (e) => {
+        if (e.target.closest('.stage-zoom-btn')) {
+          e.stopPropagation();
+          openCurrentStage(zoomBtn);
+          return;
+        }
+        openCurrentStage(stage);
+      });
+      stage.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          openCurrentStage(stage);
+        }
+      });
+    });
+
+    // Wire Solo Assets Category Filter
+    projBody.querySelectorAll('.asset-filters').forEach((bar) => {
+      const grid = document.getElementById(bar.dataset.target);
+      if (!grid) return;
+      bar.addEventListener('click', (e) => {
+        const btn = e.target.closest('button[data-asset-group]');
+        if (!btn) return;
+        const grp = btn.dataset.assetGroup;
+        bar.querySelectorAll('button').forEach((b) => {
+          const active = b === btn;
+          b.classList.toggle('on', active);
+          b.setAttribute('aria-pressed', String(active));
+        });
+        grid.querySelectorAll('figure').forEach((fig) => {
+          const match = grp === '全部' || fig.dataset.group === grp;
+          fig.hidden = !match;
+          if (match) fig.classList.add('in');
+        });
+      });
+    });
+
+    // Wire Lightbox triggers on frame boxes & hero2
+    projBody.querySelectorAll('.frame-box, .hero2 [data-lb-src]').forEach((el) => {
+      el.addEventListener('click', () => openLightbox(el.dataset.lbSrc, el));
+      el.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          openLightbox(el.dataset.lbSrc, el);
+        }
+      });
+    });
+  }
+
+  /* ========================================================================
+     7. Interruptible Router, Nav Solid State & Scroll Progress
+     ======================================================================== */
+  const navEl = document.querySelector('nav');
+  const progressEl = $('#readProgress');
+
+  function syncNavAndProgress() {
+    const inProj = !$('#proj').hidden;
+    navEl.classList.toggle('solid', window.scrollY > 40 || inProj);
+    progressEl.classList.toggle('active', inProj);
+    if (inProj) {
+      const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+      const ratio = maxScroll > 0 ? Math.min(1, Math.max(0, window.scrollY / maxScroll)) : 0;
+      progressEl.style.transform = `scaleX(${ratio})`;
+    } else {
+      progressEl.style.transform = 'scaleX(0)';
+    }
+  }
+
+  let rafPending = false;
+  window.addEventListener(
+    'scroll',
+    () => {
+      if (rafPending) return;
+      rafPending = true;
+      requestAnimationFrame(() => {
+        rafPending = false;
+        syncNavAndProgress();
+      });
+    },
+    { passive: true }
+  );
+
+  function show() {
+    const h = location.hash.slice(1);
+    const p = h.startsWith('p-') && P.find((x) => `p-${x.id}` === h);
+    $('#home').hidden = !!p;
+    $('#proj').hidden = !p;
+
+    if (p) {
+      renderProject(p);
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    } else if (h) {
+      revealAll();
+      const target = document.getElementById(h);
+      if (target) {
+        target.scrollIntoView({ behavior: RM ? 'auto' : 'smooth' });
+      }
+    } else {
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    }
+
+    document.querySelectorAll('[data-nav]').forEach((a) => {
+      a.classList.toggle('on', a.dataset.nav === h);
+    });
+
+    syncNavAndProgress();
+    watchReveals();
+  }
+
+  function route() {
+    if (!lb.hidden) closeLightbox();
+    show();
+  }
+
+  renderList();
+  route();
+  window.addEventListener('hashchange', route);
+
+  /* ========================================================================
+     8. Session-Gated Loader
+     ======================================================================== */
+  const loader = $('#loader');
+  const skipLoader =
+    RM ||
+    location.hash.startsWith('#p-') ||
+    sessionStorage.getItem('poku_seen_loader') === '1';
+
+  if (skipLoader) {
+    loader.remove();
+  } else {
+    sessionStorage.setItem('poku_seen_loader', '1');
+    const dismissLoader = () => {
+      if (loader.classList.contains('done')) return;
+      loader.classList.add('done');
+    };
+    const timer = setTimeout(dismissLoader, 650);
+    loader.addEventListener('transitionend', () => loader.remove());
+    loader.addEventListener('click', () => {
+      clearTimeout(timer);
+      dismissLoader();
+    });
+    window.addEventListener(
+      'keydown',
+      () => {
+        clearTimeout(timer);
+        dismissLoader();
+      },
+      { once: true }
+    );
+  }
+})();
 </script>
 </body>
 </html>
