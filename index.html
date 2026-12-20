@@ -9,11 +9,11 @@
 <meta property="og:title" content="Poku 張睿洋｜3D 場景與風格化算圖作品集">
 <meta property="og:description" content="臺北城市科技大學 3D 動畫。做有空氣感的場景，也做會動的漫畫。">
 <meta property="og:type" content="website">
-<meta property="og:image" content="img/kiriyama-v68.webp">
+<meta property="og:image" content="https://poku0213.github.io/artist213x/img/kiriyama-v68.webp">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Poku 張睿洋｜3D 場景與風格化算圖作品集">
 <meta name="twitter:description" content="臺北城市科技大學 3D 動畫。做有空氣感的場景，也做會動的漫畫。">
-<meta name="twitter:image" content="img/kiriyama-v68.webp">
+<meta name="twitter:image" content="https://poku0213.github.io/artist213x/img/kiriyama-v68.webp">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%230b0a09'/%3E%3Ctext x='14' y='47' font-family='Georgia,serif' font-weight='900' font-size='42' fill='%23f1ebe1'%3EP%3C/text%3E%3Ccircle cx='48' cy='43' r='5' fill='%23d6402f'/%3E%3C/svg%3E">
 <link rel="preload" as="image" href="img/kiriyama-v68.webp" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -366,7 +366,7 @@ nav a.l:active {
 }
 
 .hero h1 {
-  font: 900 clamp(80px, 18vw, 280px)/0.84 var(--font-serif);
+  font: 900 clamp(64px, 10vw, 148px)/1 var(--font-serif);
   margin: 12px 0 0;
   letter-spacing: -0.025em;
 }
@@ -561,7 +561,7 @@ nav a.l:active {
 
 .list .cap {
   display: grid;
-  grid-template-columns: auto minmax(0, 1fr) auto;
+  grid-template-columns: minmax(0, 1fr) auto;
   align-items: baseline;
   gap: 16px;
   padding-top: 16px;
@@ -884,8 +884,9 @@ footer {
 }
 
 .proj h1 {
-  font: 900 clamp(44px, 8.2vw, 124px)/0.92 var(--font-serif);
+  font: 900 clamp(40px, 8.2vw, 124px)/1.12 var(--font-serif);
   margin: 12px 0 0;
+  text-wrap: balance;
   letter-spacing: -0.02em;
 }
 
@@ -1374,6 +1375,14 @@ footer {
   opacity: 1;
 }
 
+.char-showcase.wide-16x9 .char-stage {
+  aspect-ratio: 16 / 9;
+}
+
+.char-showcase.wide-16x9 .char-stage img {
+  object-fit: cover;
+}
+
 @media (max-width: 760px) {
   .char-showcase {
     grid-template-columns: minmax(0, 1fr);
@@ -1405,6 +1414,153 @@ footer {
   }
 }
 
+/* Shot Sequence Player (動態分鏡) */
+.seqplay {
+  margin-top: 20px;
+}
+
+.seqplay .seq-note {
+  font-size: 14px;
+  color: var(--ink-muted);
+  margin: 0 0 14px;
+}
+
+.seq-stage {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  border-radius: var(--card-radius);
+  overflow: hidden;
+  background: #000;
+  border: 1px solid var(--border-subtle);
+  cursor: zoom-in;
+}
+
+.seq-stage img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.seq-stage:focus-visible,
+.seq-strip button:focus-visible,
+.seq-bar button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.seq-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 12px 0;
+}
+
+.seq-bar button {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: var(--pill-radius);
+  border: 1px solid var(--border-strong);
+  background: transparent;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: border-color var(--dur-fast) var(--ease-out), background var(--dur-fast) var(--ease-out);
+}
+
+.seq-bar .seq-toggle {
+  min-width: 92px;
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+
+.seq-count {
+  margin-left: auto;
+  font: 13px/1 var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-secondary);
+}
+
+.seq-strip {
+  position: relative;
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  padding: 4px 4px 12px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-strong) transparent;
+}
+
+.seq-strip button {
+  flex: 0 0 clamp(104px, 11vw, 148px);
+  padding: 0;
+  border: 0;
+  border-radius: 3px;
+  background: none;
+  cursor: pointer;
+  opacity: 0.6;
+  transition: opacity var(--dur-fast) var(--ease-out);
+}
+
+.seq-strip img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: 3px;
+}
+
+.seq-strip button.on {
+  opacity: 1;
+  box-shadow: 0 0 0 2px var(--accent);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .seq-strip button:hover {
+    opacity: 1;
+  }
+  .seq-bar button:hover {
+    border-color: var(--accent-hover);
+  }
+}
+
+/* Stills: one wide hero + three */
+.frames.still-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.frames.still-grid .frame-box {
+  aspect-ratio: 16 / 9;
+}
+
+@media (max-width: 640px) {
+  .frames.still-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Character Turnaround Row */
+.frames.turn-grid {
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 16px 12px;
+}
+
+.frames.turn-grid .frame-box {
+  aspect-ratio: 1 / 1;
+}
+
+.frames.turn-grid figcaption {
+  font-size: 13px;
+}
+
+@media (max-width: 760px) {
+  .frames.turn-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
 /* Large Square Character Render Grid */
 .frames.render-grid {
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1419,6 +1575,44 @@ footer {
   .frames.render-grid {
     grid-template-columns: minmax(0, 1fr);
     gap: 20px;
+  }
+}
+
+/* Multi-Angle Showcase: wide hero + 2-col 16:9 */
+.frames.angle-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.frames.angle-grid .frame-box {
+  aspect-ratio: 16 / 9;
+}
+
+/* Detail Single Images: 2-col desktop, 1-col mobile (aligned with .char-showcase) */
+.frames.detail-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+@media (max-width: 760px) {
+  .frames.detail-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Modular Kit: wide hero + 3-col row */
+.frames.kit-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+@media (max-width: 640px) {
+  .frames.angle-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .frames.kit-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .frames.solo-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px 10px;
   }
 }
 
@@ -1843,10 +2037,11 @@ footer {
     aspect-ratio: 16 / 10;
   }
   .list .cap {
-    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
   }
   .list .m {
-    grid-column: 2;
+    grid-column: auto;
     text-align: left;
   }
   .list .m em {
@@ -1912,7 +2107,6 @@ footer {
     <img class="hero-img" src="img/kiriyama-v68.webp" alt="戰國・霧山峠：霧中的天守、石垣與茶屋，Blender Cycles 算圖。" fetchpriority="high" decoding="async">
     <div class="txt pad">
       <div class="wrap">
-        <div class="eyebrow"><span class="dot" aria-hidden="true"></span>3D 場景・風格化算圖・角色建模</div>
         <h1>Poku<i>.</i></h1>
         <div class="row">
           <div class="sub-block">
@@ -1930,7 +2124,6 @@ footer {
 
   <section class="sec pad" id="work">
     <div class="wrap">
-      <div class="eyebrow rv"><span class="dot" aria-hidden="true"></span>精選作品</div>
       <div class="head rv">
         <h2>作品</h2>
         <div class="filters" id="filters" role="group" aria-label="篩選作品"></div>
@@ -1941,7 +2134,6 @@ footer {
 
   <section class="sec pad about" id="about">
     <div class="wrap">
-      <div class="eyebrow rv"><span class="dot" aria-hidden="true"></span>關於</div>
       <p class="state rv">3D 場景・風格化算圖</p>
       <p class="about-lead rv">我是 Poku（張睿洋），臺北城市科技大學數位多媒體設計系學生。做 3D 場景、模組資產和 NPR 風格化算圖，正在找 3D 相關實習，也有接案。</p>
       <div class="cols rv">
@@ -1981,7 +2173,6 @@ footer {
 
   <section class="sec pad contact" id="contact">
     <div class="wrap">
-      <div class="eyebrow rv"><span class="dot" aria-hidden="true"></span>聯絡</div>
       <p class="big rv">歡迎聯絡</p>
       <p class="contact-sub rv">正在找 3D 場景、建模或動畫相關的實習，也有接案；看完作品想聊聊或談合作都歡迎來信。</p>
       <div class="links rv">
@@ -2056,6 +2247,7 @@ footer {
       tools: 'Blender、Cycles、Python',
       role: '場景設計、模組資產、建模擺放、材質、燈光、算圖',
       img: 'img/kiriyama-v68.webp',
+      card: 'img/kiriyama-angle-approach.webp',
       lead: '從茶屋屋簷下抬頭，看見霧裡扼住山口的大櫓門。',
       d: [
         '戰國末期山道上的關所兼宿場町。前景是茶屋、旅人和馬，後面是守著山口的大櫓門，想讓生活感和城砦拉出層次。',
@@ -2064,12 +2256,23 @@ footer {
       ],
       cmp: [
         'img/kiriyama-clay.webp',
-        'img/kiriyama-v67.webp',
+        'img/kiriyama-v68.webp',
         '白模',
         '成品',
         '拖拉中間的線或點選預設比例，比較白模打光與最後成品的材質和氛圍差異。'
       ],
       sec: [
+        {
+          heading: '多角度',
+          gridClass: 'angle-grid',
+          frames: [
+            { src: 'img/kiriyama-angle-approach.webp', cap: '從坡道往上看大櫓門和見張櫓', wide: true },
+            { src: 'img/kiriyama-angle-overlook.webp', cap: '上層平台看大櫓門' },
+            { src: 'img/kiriyama-angle-gate.webp', cap: '大櫓門石垣近看' },
+            { src: 'img/kiriyama-angle-checkpoint.webp', cap: '關所木門和篝火' },
+            { src: 'img/kiriyama-angle-stairs.webp', cap: '町屋旁的石階' }
+          ]
+        },
         {
           heading: '製作過程',
           frames: [
@@ -2078,38 +2281,74 @@ footer {
           ],
           steps: [
             {
-              title: '五個版本',
+              title: '四個版本',
               sub: '同一個鏡頭從初期布局到最終燈霧定稿的演進，點下方縮圖切換，點擊主圖可放大檢視。',
               items: [
                 { src: 'img/kiriyama-v26.webp', label: 'v26', cap: '' },
-                { src: 'img/kiriyama-v38.webp', label: 'v38', cap: '' },
+                { src: 'img/kiriyama-v36.webp', label: 'v36', cap: '' },
                 { src: 'img/kiriyama-v50.webp', label: 'v50', cap: '' },
-                { src: 'img/kiriyama-v67.webp', label: 'v67', cap: '' },
                 { src: 'img/kiriyama-v68.webp', label: 'v68', cap: '' }
               ]
             },
             {
               title: '拆開來看',
               sub: '同一張構圖拆成四層檢視拓樸與光影結構，點下方縮圖切換。',
+              defaultIdx: 0,
               items: [
                 { src: 'img/kiriyama-wire.webp', label: 'Wireframe', cap: '' },
                 { src: 'img/kiriyama-clay.webp', label: 'Clay', cap: '' },
                 { src: 'img/kiriyama-ao.webp', label: 'AO', cap: '' },
-                { src: 'img/kiriyama-v67.webp', label: 'Final', cap: '' }
+                { src: 'img/kiriyama-v68.webp', label: 'Final', cap: '' }
               ]
             }
           ]
         },
         {
           heading: '細節',
+          charCardClass: 'wide-16x9',
+          charCards: [
+            {
+              title: '唐破風和草摺',
+              items: [
+                { src: 'img/kiriyama-detail-karahafu-final.webp', label: '成品' },
+                { src: 'img/kiriyama-detail-karahafu-clay.webp', label: '白模' },
+                { src: 'img/kiriyama-detail-karahafu-wire.webp', label: '線模' }
+              ]
+            },
+            {
+              title: '大櫓門屋頂',
+              items: [
+                { src: 'img/kiriyama-detail-roof-final.webp', label: '成品' },
+                { src: 'img/kiriyama-detail-roof-clay.webp', label: '白模' },
+                { src: 'img/kiriyama-detail-roof-wire.webp', label: '線模' }
+              ]
+            },
+            {
+              title: '關所道具',
+              items: [
+                { src: 'img/kiriyama-detail-props-final.webp', label: '成品' },
+                { src: 'img/kiriyama-detail-props-clay.webp', label: '白模' },
+                { src: 'img/kiriyama-detail-props-wire.webp', label: '線模' }
+              ]
+            },
+            {
+              title: '茶屋屋頂壓石',
+              items: [
+                { src: 'img/kiriyama-detail-teahouse-final.webp', label: '成品' },
+                { src: 'img/kiriyama-detail-teahouse-clay.webp', label: '白模' },
+                { src: 'img/kiriyama-detail-teahouse-wire.webp', label: '線模' }
+              ]
+            }
+          ],
+          gridClass: 'detail-grid',
           frames: [
-            { src: 'img/kiriyama-crest.webp', cap: '唐破風下的鳳凰家紋，用燻黑赤銅的材質，只在凸起的稜線透出一點銅色' },
-            { src: 'img/kiriyama-guards.webp', cap: '大櫓門口的守衛和篝火' },
+            { src: 'img/kiriyama-detail-flagstone.webp', cap: '石板路和石垣' },
             { src: 'img/kiriyama-stable.webp', cap: '三格馬廄和前院的雞' }
           ]
         },
         {
           heading: '模組資產',
+          gridClass: 'kit-grid',
           frames: [
             { src: 'img/kiriyama-kit.webp', cap: '整套模組：大櫓門、見張櫓、木戶、茶屋和町屋', wide: true },
             { src: 'img/kiriyama-teahouse.webp', cap: '峠茶屋' },
@@ -2120,6 +2359,7 @@ footer {
         {
           heading: '單件資產',
           groupable: true,
+          gridClass: 'solo-grid',
           frames: [
             { src: 'img/solo-01-watchtower.webp', cap: '物見櫓 Watchtower', group: '建築' },
             { src: 'img/solo-02-gate.webp', cap: '關所木造大門 Checkpoint Gate', group: '建築' },
@@ -2152,79 +2392,74 @@ footer {
       exhibit: '2026 年 5 月 15–18 日，華山 1914',
       tools: 'Maya',
       role: '組長・3D、2D、劇本、場景設計、建模、鏡頭、3D 材質、展場設計、骨架綁定',
-      img: 'img/rain-cover.webp',
+      img: 'img/rain-s03-321.webp',
+      pos: '50% 38%',
       yt: '-x6nM2Ql3Cw',
-      lead: '以網點著色與輪廓描邊，打造漫畫質感的 3D 動畫短片。',
+      lead: '把 3D 動畫做得像漫畫：網點畫陰影，外面再描一圈黑線。',
       d: [
-        '畢業專題《逆雨》採用 NPR 非寫實渲染，透過半色調網點與紅藍對比光影強化敘事張力。',
-        '擔任組長並主導 3D 角色（拓樸、綁定、材質）、場景與鏡頭。下面是 29 張動畫序列截圖和角色渲染。'
+        '《逆雨》是我們這組的畢業專題，走 NPR 風格化算圖。車上的戲主要用紅、藍兩色的光，兩種顏色直接在臉上切開。',
+        '我是組長，主要做角色（拓撲、綁定、材質）、場景和鏡頭；角色設定是林裕風畫的。'
       ],
       sec: [
         {
-          heading: '動畫序列',
-          compact: true,
+          heading: '劇照',
+          gridClass: 'still-grid',
           frames: [
-            { src: 'img/rain-seq-01.webp', cap: '01' },
-            { src: 'img/rain-seq-02.webp', cap: '02' },
-            { src: 'img/rain-seq-03.webp', cap: '03' },
-            { src: 'img/rain-seq-04.webp', cap: '04' },
-            { src: 'img/rain-seq-05.webp', cap: '05' },
-            { src: 'img/rain-seq-06.webp', cap: '06' },
-            { src: 'img/rain-seq-07.webp', cap: '07' },
-            { src: 'img/rain-seq-08.webp', cap: '08' },
-            { src: 'img/rain-seq-09.webp', cap: '09' },
-            { src: 'img/rain-seq-10.webp', cap: '10' },
-            { src: 'img/rain-seq-11.webp', cap: '11' },
-            { src: 'img/rain-seq-12.webp', cap: '12' },
-            { src: 'img/rain-seq-13.webp', cap: '13' },
-            { src: 'img/rain-seq-14.webp', cap: '14' },
-            { src: 'img/rain-seq-15.webp', cap: '15' },
-            { src: 'img/rain-seq-16.webp', cap: '16' },
-            { src: 'img/rain-seq-17.webp', cap: '17' },
-            { src: 'img/rain-seq-18.webp', cap: '18' },
-            { src: 'img/rain-seq-19.webp', cap: '19' },
-            { src: 'img/rain-seq-20.webp', cap: '20' },
-            { src: 'img/rain-seq-21.webp', cap: '21' },
-            { src: 'img/rain-seq-22.webp', cap: '22' },
-            { src: 'img/rain-seq-23.webp', cap: '23' },
-            { src: 'img/rain-seq-24.webp', cap: '24' },
-            { src: 'img/rain-seq-25.webp', cap: '25' },
-            { src: 'img/rain-seq-26.webp', cap: '26' },
-            { src: 'img/rain-seq-27.webp', cap: '27' },
-            { src: 'img/rain-seq-28.webp', cap: '28' },
-            { src: 'img/rain-seq-29.webp', cap: '29' }
+            { src: 'img/rain-s03-811.webp', cap: 'Seq03：在車上收到新聞快報', wide: true },
+            { src: 'img/rain-s01-221.webp', cap: 'Seq01：把花放到墓碑前' },
+            { src: 'img/rain-seq-08.webp', cap: 'Seq02：女主角和白玫瑰' },
+            { src: 'img/rain-seq-27.webp', cap: '男角色在山路上' }
           ]
         },
         {
-          heading: '劇照精選',
-          frames: [
-            { src: 'img/rain-s01-221.webp', cap: 'Seq01：墓園氛圍鏡頭' },
-            { src: 'img/rain-s01-roses.webp', cap: 'Seq01：墓碑前的玫瑰特寫' },
-            { src: 'img/rain-seq-08.webp', cap: 'Seq02：女主角與白玫瑰特寫' },
-            { src: 'img/rain-s03-321.webp', cap: 'Seq03：車內紅藍燈光對比' },
-            { src: 'img/rain-s03-811.webp', cap: 'Seq03：高潮鏡頭', wide: true }
+          heading: '全片鏡頭',
+          seqNote: '從全片抓了 29 格，照劇情順序排。按播放可以當動態分鏡看，也可以點下面的縮圖慢慢翻。',
+          seq: [
+            'img/rain-seq-01.webp',
+            'img/rain-seq-02.webp',
+            'img/rain-seq-03.webp',
+            'img/rain-seq-04.webp',
+            'img/rain-seq-05.webp',
+            'img/rain-seq-06.webp',
+            'img/rain-seq-07.webp',
+            'img/rain-seq-08.webp',
+            'img/rain-seq-09.webp',
+            'img/rain-seq-10.webp',
+            'img/rain-seq-11.webp',
+            'img/rain-seq-12.webp',
+            'img/rain-seq-13.webp',
+            'img/rain-seq-14.webp',
+            'img/rain-seq-15.webp',
+            'img/rain-seq-16.webp',
+            'img/rain-seq-17.webp',
+            'img/rain-seq-18.webp',
+            'img/rain-seq-19.webp',
+            'img/rain-seq-20.webp',
+            'img/rain-seq-21.webp',
+            'img/rain-seq-22.webp',
+            'img/rain-seq-23.webp',
+            'img/rain-seq-24.webp',
+            'img/rain-seq-25.webp',
+            'img/rain-seq-26.webp',
+            'img/rain-seq-27.webp',
+            'img/rain-seq-28.webp',
+            'img/rain-seq-29.webp'
           ]
         },
         {
-          heading: '角色 3D 渲染',
-          gridClass: 'render-grid',
+          heading: '角色設定圖',
           frames: [
-            { src: 'img/rain-girl-halftone-front.webp', cap: '女主角 — 正面', contain: true },
-            { src: 'img/rain-girl-halftone-3q.webp', cap: '女主角 — 45°', contain: true },
-            { src: 'img/rain-girl-halftone-side.webp', cap: '女主角 — 側面', contain: true },
-            { src: 'img/rain-girl-halftone-back.webp', cap: '女主角 — 背面', contain: true },
-            { src: 'img/rain-man-halftone-front.webp', cap: '男角色 — 正面', contain: true },
-            { src: 'img/rain-man-halftone-3q.webp', cap: '男角色 — 45°', contain: true },
-            { src: 'img/rain-man-halftone-side.webp', cap: '男角色 — 側面', contain: true },
-            { src: 'img/rain-man-halftone-back.webp', cap: '男角色 — 背面', contain: true }
+            { src: 'img/rain-char-girl-sheet.webp', cap: '女主角（角色設定：林裕風）', contain: true },
+            { src: 'img/rain-char-man-sheet.webp', cap: '男角色（角色設定：林裕風）', contain: true }
           ]
         },
         {
-          heading: '角色結構拆解',
+          heading: '角色模型',
           charCards: [
             {
               title: '女主角',
               items: [
+                { src: 'img/rain-girl-halftone-front.webp', label: '成品' },
                 { src: 'img/rain-girl-clay-front.webp', label: '白模' },
                 { src: 'img/rain-girl-quad-front.webp', label: '線模' },
                 { src: 'img/rain-girl-rig-front.webp', label: '骨架' }
@@ -2233,33 +2468,36 @@ footer {
             {
               title: '男角色',
               items: [
+                { src: 'img/rain-man-halftone-front.webp', label: '成品' },
                 { src: 'img/rain-man-clay-front.webp', label: '白模' },
                 { src: 'img/rain-man-quad-front.webp', label: '線模' },
                 { src: 'img/rain-man-rig-front.webp', label: '骨架' }
               ]
             }
-          ]
-        },
-        {
-          heading: '角色設定圖',
+          ],
+          gridClass: 'turn-grid',
           frames: [
-            { src: 'img/rain-char-girl-sheet.webp', cap: '女主角設定圖（角色設定：林裕風）', contain: true },
-            { src: 'img/rain-char-man-sheet.webp', cap: '男角色設定圖（角色設定：林裕風）', contain: true }
-          ]
-        },
-        {
-          heading: '海報與展板完稿',
-          frames: [
-            { src: 'img/rain-poster-exhibit.webp', cap: '展覽宣傳海報：揭開真相', contain: true, portrait: true },
-            { src: 'img/rain-poster-main.webp', cap: '主視覺海報（設計：王有松，部分使用 AI 生成）', contain: true, portrait: true }
+            { src: 'img/rain-girl-halftone-3q.webp', cap: '女主角 45°', contain: true },
+            { src: 'img/rain-girl-halftone-side.webp', cap: '女主角 側面', contain: true },
+            { src: 'img/rain-girl-halftone-back.webp', cap: '女主角 背面', contain: true },
+            { src: 'img/rain-man-halftone-3q.webp', cap: '男角色 45°', contain: true },
+            { src: 'img/rain-man-halftone-side.webp', cap: '男角色 側面', contain: true },
+            { src: 'img/rain-man-halftone-back.webp', cap: '男角色 背面', contain: true }
           ]
         },
         {
           heading: '分鏡節選',
           frames: [
-            { src: 'img/rain-sb-01.webp', cap: '分鏡節選 01', contain: true, portrait: true },
-            { src: 'img/rain-sb-05.webp', cap: '分鏡節選 05', contain: true, portrait: true },
-            { src: 'img/rain-sb-08.webp', cap: '分鏡節選 08', contain: true, portrait: true }
+            { src: 'img/rain-sb-01.webp', cap: '第 1 頁', contain: true, portrait: true },
+            { src: 'img/rain-sb-05.webp', cap: '第 5 頁', contain: true, portrait: true },
+            { src: 'img/rain-sb-08.webp', cap: '第 8 頁', contain: true, portrait: true }
+          ]
+        },
+        {
+          heading: '海報',
+          frames: [
+            { src: 'img/rain-poster-exhibit.webp', cap: '展覽宣傳海報', contain: true, portrait: true },
+            { src: 'img/rain-poster-main.webp', cap: '主視覺海報（設計：王有松，部分使用 AI 生成）', contain: true, portrait: true }
           ]
         }
       ],
@@ -2306,10 +2544,12 @@ footer {
     .replaceAll('>', '&gt;')
     .replaceAll('"', '&quot;');
 
-  const media = (p, cls = '') =>
-    p.img
-      ? `<img src="${esc(p.img)}" alt="${esc(p.t)}" loading="lazy" decoding="async" class="${cls}">`
+  const media = (p, cls = '', useCard = false) => {
+    const src = (useCard && p.card) || p.img;
+    return src
+      ? `<img src="${esc(src)}" alt="${esc(p.t)}" loading="lazy" decoding="async" class="${cls}"${p.pos ? ` style="object-position:${esc(p.pos)}"` : ''}>`
       : `<div class="ph ${cls}"><div><strong>${esc(p.t)}</strong>${esc(p.ph || '')}</div></div>`;
+  };
 
   const cats = ['全部', ...new Set(P.map((p) => p.cat))];
   let curCat = '全部';
@@ -2384,20 +2624,26 @@ footer {
      4. Home Work Grid
      ======================================================================== */
   function renderList() {
-    $('#filters').innerHTML = cats
-      .map((c) => {
-        const count = c === '全部' ? P.length : P.filter((x) => x.cat === c).length;
-        return `<button type="button" class="filter-pill${c === curCat ? ' on' : ''}" aria-pressed="${c === curCat}" data-c="${esc(c)}">${esc(c)} <span class="cnt">${count}</span></button>`;
-      })
-      .join('');
+    const filtersEl = $('#filters');
+    if (P.length < 4) {
+      filtersEl.hidden = true;
+      filtersEl.innerHTML = '';
+    } else {
+      filtersEl.hidden = false;
+      filtersEl.innerHTML = cats
+        .map((c) => {
+          const count = c === '全部' ? P.length : P.filter((x) => x.cat === c).length;
+          return `<button type="button" class="filter-pill${c === curCat ? ' on' : ''}" aria-pressed="${c === curCat}" data-c="${esc(c)}">${esc(c)} <span class="cnt">${count}</span></button>`;
+        })
+        .join('');
+    }
 
     const filtered = P.filter((p) => curCat === '全部' || p.cat === curCat);
     $('#list').innerHTML = filtered
       .map(
-        (p, i) => `<a href="#p-${esc(p.id)}" class="rv">
-          <div class="pic">${media(p)}</div>
+        (p) => `<a href="#p-${esc(p.id)}" class="rv">
+          <div class="pic">${media(p, '', true)}</div>
           <div class="cap">
-            <span class="n">${String(i + 1).padStart(2, '0')}</span>
             <h3>${esc(p.t)}</h3>
             <span class="m">${esc(p.cat)}・${esc(p.y)}${p.warn ? `<em class="warn">${esc(p.warn)}</em>` : ''}</span>
           </div>
@@ -2429,6 +2675,7 @@ footer {
   const lbNextBtn = $('#lbNextBtn');
   const lbStage = $('#lbStage');
 
+  let seqTimer = null;
   let lbItems = [];
   let lbIndex = 0;
   let lbZoomed = false;
@@ -2456,9 +2703,9 @@ footer {
     lbNextBtn.hidden = !multi;
   }
 
-  function collectProjectImages() {
+  function collectProjectImages(scope) {
     const raw = [];
-    const body = $('#projBody');
+    const body = scope || $('#projBody');
     if (!body) return raw;
     body.querySelectorAll('[data-lb-src]').forEach((el) => {
       const src = el.dataset.lbSrc;
@@ -2471,7 +2718,7 @@ footer {
   }
 
   function openLightbox(src, triggerEl) {
-    lbItems = collectProjectImages();
+    lbItems = collectProjectImages(triggerEl && triggerEl.closest('.seqplay'));
     if (!lbItems.length) return;
     const found = lbItems.findIndex((x) => x.src === src);
     lbIndex = found >= 0 ? found : 0;
@@ -2639,23 +2886,23 @@ footer {
           .map((sec, secIdx) => {
             const stepsHtml = (sec.steps || [])
               .map((st) => {
-                const lastIdx = st.items.length - 1;
+                const defIdx = typeof st.defaultIdx === 'number' ? st.defaultIdx : st.items.length - 1;
                 return `<div class="steps rv${st.contain ? ' contain' : ''}">
                   <h3>${esc(st.title)}</h3>
                   <p class="sub">${esc(st.sub)}</p>
                   <div class="stage" role="button" tabindex="0" aria-label="點擊放大檢視 ${esc(st.title)}">
                     ${st.items
                       .map(
-                        (it, k) => `<img class="${k === lastIdx ? 'on' : ''}" src="${esc(it.src)}" alt="${esc(st.title)}：${esc(it.label)}" data-lb-src="${esc(it.src)}" data-lb-cap="${esc(st.title)} — ${esc(it.label)}" loading="lazy" decoding="async">`
+                        (it, k) => `<img class="${k === defIdx ? 'on' : ''}" src="${esc(it.src)}" alt="${esc(st.title)}：${esc(it.label)}" data-lb-src="${esc(it.src)}" data-lb-cap="${esc(st.title)} — ${esc(it.label)}" loading="lazy" decoding="async">`
                       )
                       .join('')}
-                    <span class="tag">${esc(st.items[lastIdx].label)}</span>
+                    <span class="tag">${esc(st.items[defIdx].label)}</span>
                     <button type="button" class="stage-zoom-btn" aria-label="放大檢視目前圖層">放大檢視</button>
                   </div>
                   <div class="tabs" role="tablist" style="--n:${st.items.length}">
                     ${st.items
                       .map(
-                        (it, k) => `<button type="button" role="tab" class="${k === lastIdx ? 'on' : ''}" aria-selected="${k === lastIdx}" data-k="${k}">
+                        (it, k) => `<button type="button" role="tab" class="${k === defIdx ? 'on' : ''}" aria-selected="${k === defIdx}" data-k="${k}">
                           <img src="${esc(it.src)}" alt="" loading="lazy" decoding="async">
                           <b>${esc(it.label)}</b>
                           ${it.cap ? `<span>${esc(it.cap)}</span>` : ''}
@@ -2669,7 +2916,7 @@ footer {
 
             const charCardsHtml =
               sec.charCards && sec.charCards.length
-                ? `<div class="char-showcase rv">
+                ? `<div class="char-showcase rv${sec.charCardClass ? ' ' + sec.charCardClass : ''}">
                     ${sec.charCards
                       .map(
                         (cc) => {
@@ -2700,6 +2947,28 @@ footer {
                   </div>`
                 : '';
 
+            const seqHtml =
+              sec.seq && sec.seq.length
+                ? `<div class="seqplay rv">
+                    <p class="seq-note">${esc(sec.seqNote || '')}</p>
+                    <div class="seq-stage" role="button" tabindex="0" aria-label="放大檢視目前畫面"><img src="${esc(sec.seq[0])}" alt="${esc(sec.heading)} 01" decoding="async"></div>
+                    <div class="seq-bar">
+                      <button type="button" class="seq-toggle">播放</button>
+                      <button type="button" class="seq-prev" aria-label="上一格">←</button>
+                      <button type="button" class="seq-next" aria-label="下一格">→</button>
+                      <span class="seq-count">01 / ${sec.seq.length}</span>
+                    </div>
+                    <div class="seq-strip" role="group" aria-label="${esc(sec.heading)}縮圖">
+                      ${sec.seq
+                        .map((src, k) => {
+                          const n = String(k + 1).padStart(2, '0');
+                          return `<button type="button" class="${k === 0 ? 'on' : ''}" aria-label="第 ${k + 1} 格" aria-pressed="${k === 0}" data-lb-src="${esc(src)}" data-lb-cap="${esc(sec.heading)} ${n}"><img src="${esc(src)}" alt="" width="1280" height="720" loading="lazy" decoding="async"></button>`;
+                        })
+                        .join('')}
+                    </div>
+                  </div>`
+                : '';
+
             let groupFilterHtml = '';
             if (sec.groupable && sec.frames && sec.frames.length) {
               const groupOrder = sec.groups || ['全部', '建築', '工坊與民居', '道具與構件'];
@@ -2723,6 +2992,7 @@ footer {
               ${groupFilterHtml}
             </div>
             ${stepsHtml}
+            ${seqHtml}
             ${charCardsHtml}
             ${framesGridHtml}`;
           })
@@ -2819,6 +3089,70 @@ footer {
         if (e.key === 'Enter' || e.key === ' ') {
           e.preventDefault();
           openCurrentStage(stage);
+        }
+      });
+    });
+
+    // Wire Shot Sequence Player
+    projBody.querySelectorAll('.seqplay').forEach((wrap) => {
+      const stage = wrap.querySelector('.seq-stage');
+      const img = stage.querySelector('img');
+      const toggle = wrap.querySelector('.seq-toggle');
+      const count = wrap.querySelector('.seq-count');
+      const strip = wrap.querySelector('.seq-strip');
+      const thumbs = [...strip.querySelectorAll('button')];
+      const SHOT_MS = 900;
+      let cur = 0;
+
+      const stop = () => {
+        clearInterval(seqTimer);
+        seqTimer = null;
+        toggle.textContent = '播放';
+      };
+      const go = (k) => {
+        cur = (k + thumbs.length) % thumbs.length;
+        const n = String(cur + 1).padStart(2, '0');
+        img.src = thumbs[cur].dataset.lbSrc;
+        img.alt = thumbs[cur].dataset.lbCap;
+        count.textContent = `${n} / ${thumbs.length}`;
+        thumbs.forEach((b, j) => {
+          b.classList.toggle('on', j === cur);
+          b.setAttribute('aria-pressed', String(j === cur));
+        });
+        const t = thumbs[cur];
+        strip.scrollTo({ left: t.offsetLeft - (strip.clientWidth - t.offsetWidth) / 2, behavior: RM ? 'auto' : 'smooth' });
+        new Image().src = thumbs[(cur + 1) % thumbs.length].dataset.lbSrc;
+      };
+      const play = () => {
+        if (cur === thumbs.length - 1) go(0);
+        toggle.textContent = '暫停';
+        seqTimer = setInterval(() => {
+          go(cur + 1);
+          if (cur === thumbs.length - 1) stop();
+        }, SHOT_MS);
+      };
+      const step = (k) => {
+        stop();
+        go(k);
+      };
+      const zoom = () => {
+        stop();
+        openLightbox(thumbs[cur].dataset.lbSrc, stage);
+      };
+
+      toggle.addEventListener('click', () => (seqTimer ? stop() : play()));
+      wrap.querySelector('.seq-prev').addEventListener('click', () => step(cur - 1));
+      wrap.querySelector('.seq-next').addEventListener('click', () => step(cur + 1));
+      thumbs.forEach((b, k) => b.addEventListener('click', () => step(k)));
+      stage.addEventListener('click', zoom);
+      stage.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          zoom();
+        } else if (e.key === 'ArrowRight') {
+          step(cur + 1);
+        } else if (e.key === 'ArrowLeft') {
+          step(cur - 1);
         }
       });
     });
@@ -2966,6 +3300,8 @@ footer {
 
   function route() {
     if (!lb.hidden) closeLightbox();
+    clearInterval(seqTimer);
+    seqTimer = null;
     show();
   }
 
