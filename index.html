@@ -1616,6 +1616,46 @@ footer {
   }
 }
 
+/* Skills Practice: work index + per-work 3-col 16:9 grid + video cell */
+.work-index {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px 16px;
+  margin-top: clamp(40px, 6vw, 80px);
+}
+.work-index button {
+  display: block; width: 100%; padding: 0; margin: 0;
+  background: none; border: 0; color: inherit; font: inherit;
+  text-align: left; cursor: pointer;
+}
+.work-index .wi-pic {
+  aspect-ratio: 16 / 9; border-radius: var(--card-radius); overflow: hidden;
+  background: var(--bg-elevated); border: 1px solid var(--border-subtle);
+}
+.work-index .wi-pic img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.65s var(--ease-out); }
+.work-index b { display: block; margin-top: 8px; font-size: 15px; line-height: 1.4; font-weight: 600; color: var(--ink-primary); }
+.work-index span { display: block; font-size: 13px; line-height: 1.5; color: var(--ink-muted); font-variant-numeric: tabular-nums; }
+@media (hover: hover) and (pointer: fine) {
+  .work-index button:hover img { transform: scale(1.03); }
+}
+.work-meta { margin: 10px 0 0; font-size: 14px; line-height: 1.5; color: var(--ink-muted); font-variant-numeric: tabular-nums; }
+.work-credit { margin: 4px 0 0; font-size: 13px; line-height: 1.5; color: var(--ink-muted); opacity: 0.85; }
+.work-credit a { color: inherit; text-decoration: underline; text-decoration-color: var(--border-subtle); text-underline-offset: 3px; transition: color var(--dur-med) var(--ease-out); }
+@media (hover: hover) and (pointer: fine) {
+  .work-credit a:hover { color: var(--ink-primary); text-decoration-color: currentColor; }
+}
+.frames.hs-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.frames.hs-grid .frame-box { aspect-ratio: 16 / 9; }
+.video-box {
+  position: relative; aspect-ratio: 16 / 9; border-radius: var(--card-radius); overflow: hidden;
+  background: var(--bg-elevated); border: 1px solid var(--border-subtle);
+}
+.video-box video { display: block; width: 100%; height: 100%; object-fit: cover; }
+@media (max-width: 640px) {
+  .work-index { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 10px; }
+  .frames.hs-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 10px; }
+}
+
 /* Section Headings & Grouped Assets Filter */
 .sh-row {
   display: flex;
@@ -2233,9 +2273,32 @@ footer {
   /* ========================================================================
      1. 作品集資料與公開清單設定
      若要公開開發中或接案作品，只需將 ID 加入 VISIBLE_IDS 即可。
-     可選 ID: 'kiriyama', 'seq01', 'mrt', 'arcade'
+     可選 ID: 'kiriyama', 'seq01', 'skills', 'mrt', 'arcade'
      ======================================================================== */
-  const VISIBLE_IDS = ['kiriyama', 'seq01'];
+  const VISIBLE_IDS = ['kiriyama', 'seq01', 'skills'];
+
+  const HS_CAPS = ['主視角', '正面', '側面', '背面', '低角度', '線框'];
+  const HS_WORKS = [
+    ['atvmotorcycle', '四輪沙灘車', '2022 年 3 月', 'Maya、Substance Painter', '臨摹練習，原作者待查', ''],
+    ['killingmachine', '四足機甲', '2022 年 3 月', 'Maya、Substance Painter', '造型參考：Data East《Rohga: Armor Force》', ''],
+    ['flyercar', '飛行車', '2022 年 4 月', 'Maya、Substance Painter', '臨摹練習，原作者待查', ''],
+    ['51skillcar', '小型電動車', '2022 年 4 月', 'Maya、Substance Painter', '臨摹練習，原作者待查', ''],
+    ['atvcar02', '越野車', '2022 年 4 月', 'Maya、Substance Painter', '臨摹練習，原作者待查', ''],
+    ['techfighter', '戰機', '2022 年 4 月', 'Maya、Substance Painter', '臨摹練習，原作者待查', ''],
+    ['car0420', '沙灘越野車', '2022 年 4 月', 'Maya、Substance Painter', '臨摹練習，原作者待查', ''],
+    ['strangehandrobot', '長臂機器人', '2023 年 1 月', 'Maya、Substance Painter', '原創設計', ''],
+    ['rrmedracing-old', '武裝賽車（舊版貼圖）', '2023 年 3 月', 'Maya、Substance Painter', '臨摹練習，原作者待查', ''],
+    ['rrmedracing', '武裝賽車（新版貼圖）', '2023 年 3 月', 'Maya、Substance Painter', '臨摹練習，原作者待查', ''],
+    ['submarine', '潛水艇', '2023 年 3 月', 'Maya、Substance Painter', '原設計：Andrew Menjivar', 'https://www.artstation.com/andrewmenjivar'],
+    ['akira', 'Akira', '2023 年 3 月', 'Maya、Substance Painter', '原設計：大友克洋《AKIRA》', ''],
+    ['toyplane', '玩具飛機', '2023 年 3 月', 'Maya、Substance Painter', '臨摹練習，原作者待查', ''],
+    ['magnus', '蒸氣龐克手槍', '2023 年 3 月', 'Maya、Substance Painter', '原設計：Oscar Cafaro', 'http://www.maiocchimatteo.com/protopype-of-a-steam-punk-gun'],
+    ['kobowen', '柯博文', '2023 年 3 月', 'Maya、Substance Painter', '原設計：《變形金剛》', ''],
+    ['ironman', '鋼鐵人胸像', '2023 年 3 月', 'Maya、Substance Painter', '原設計：Marvel《鋼鐵人》', ''],
+    ['treemonster', '樹人', '2023 年 7 月', 'Maya、Substance Painter', '原創設計', ''],
+    ['lowpolywork', '賽博風法杖', '2024 年 3 月', 'Maya、Substance Painter', '原設計：Dmitry Cherevatenko（競賽題目）', 'https://www.artstation.com/artwork/ZGkVeR'],
+    ['trex', '雙冠龍', '2024 年 7 月', 'ZBrush、Maya、Substance Painter', '', '']
+  ];
 
   const ALL_PROJECTS = [
     {
@@ -2274,20 +2337,33 @@ footer {
           ]
         },
         {
-          heading: '製作過程',
-          frames: [
-            { src: 'img/kiriyama-greybox.webp', cap: 'Stage 0：Greybox' },
-            { src: 'img/kiriyama-assembly.webp', cap: 'Stage 1：Clay 資產組裝' }
-          ],
+          heading: '時段燈光',
           steps: [
             {
-              title: '四個版本',
-              sub: '同一個鏡頭從初期布局到最終燈霧定稿的演進，點下方縮圖切換，點擊主圖可放大檢視。',
+              title: '同一個鏡頭，三種時段',
+              sub: '只換天光和燈光，模型和鏡頭都沒動。點下方縮圖切換，點擊主圖可放大檢視。',
+              defaultIdx: 0,
               items: [
-                { src: 'img/kiriyama-v26.webp', label: 'v26', cap: '' },
-                { src: 'img/kiriyama-v36.webp', label: 'v36', cap: '' },
-                { src: 'img/kiriyama-v50.webp', label: 'v50', cap: '' },
-                { src: 'img/kiriyama-v68.webp', label: 'v68', cap: '' }
+                { src: 'img/kiriyama-light-noon.webp', label: '正午', cap: '' },
+                { src: 'img/kiriyama-light-dusk.webp', label: '黃昏', cap: '' },
+                { src: 'img/kiriyama-light-night.webp', label: '入夜', cap: '' }
+              ]
+            }
+          ]
+        },
+        {
+          heading: '製作過程',
+          steps: [
+            {
+              title: '六個階段',
+              sub: '同一個鏡頭從 Greybox 到最終燈霧定稿的演進，點下方縮圖切換，點擊主圖可放大檢視。',
+              items: [
+                { src: 'img/kiriyama-greybox.webp', label: '01', cap: '' },
+                { src: 'img/kiriyama-assembly.webp', label: '02', cap: '' },
+                { src: 'img/kiriyama-v26.webp', label: '03', cap: '' },
+                { src: 'img/kiriyama-v36.webp', label: '04', cap: '' },
+                { src: 'img/kiriyama-v50.webp', label: '05', cap: '' },
+                { src: 'img/kiriyama-v68.webp', label: 'Final', cap: '' }
               ]
             },
             {
@@ -2510,6 +2586,42 @@ footer {
       ]
     },
     {
+      id: 'skills',
+      cat: '建模',
+      t: '技能競賽練習 2022–2024',
+      y: '2022–2024',
+      tools: 'Maya、Substance Painter、ZBrush、Blender（重新算圖）',
+      role: '建模、UV、貼圖',
+      img: 'img/hs-strangehandrobot-01.webp',
+      lead: '高中準備技能競賽時做的模型，每件都是限時內從零建模、拆 UV、畫貼圖。',
+      d: [
+        '這裡挑了 18 件。原始檔是 Maya 和 Substance Painter，2026 年用 Blender 統一重新打光算圖，每件都有 360° 轉台和線框。武裝賽車新舊兩版貼圖都放了。',
+        '長臂機器人和樹人是我自己畫設定稿再建模的原創作品；其他是比賽題目或臨摹練習，每件都標了原設計者，查不到的先寫「原作者待查」。'
+      ],
+      sec: [
+        { idx: HS_WORKS.map(([n, title, date]) => ({ target: `hs-${n}`, title, date, thumb: `img/hs-${n}-01.webp` })) },
+        ...HS_WORKS.map(([n, title, date, tools, credit, link]) => ({
+          heading: title,
+          anchor: `hs-${n}`,
+          sub: `${date}・${tools}`,
+          credit,
+          creditLink: link,
+          scope: true,
+          gridClass: 'hs-grid',
+          frames: [
+            ...(n === 'strangehandrobot' || n === 'treemonster'
+              ? [{ src: `img/hs-${n}-concept.webp`, cap: '手繪設定稿', lbCap: `${title} — 手繪設定稿`, wide: true }]
+              : []),
+            { video: `video/hs-${n}-turntable.mp4`, poster: `img/hs-${n}-01.webp`, cap: `${title} 360° 轉台` },
+            ...HS_CAPS.map((cap, k) => ({ src: `img/hs-${n}-0${k + 1}.webp`, cap, lbCap: `${title} — ${cap}` })),
+            ...(n === 'treemonster'
+              ? [{ src: `img/hs-${n}-rig.webp`, cap: 'Maya 骨架綁定', lbCap: `${title} — Maya 骨架綁定`, wide: true }]
+              : [])
+          ]
+        }))
+      ]
+    },
+    {
       id: 'mrt',
       cat: '動態設計',
       t: '捷運車廂資訊 UI 動畫',
@@ -2718,7 +2830,7 @@ footer {
   }
 
   function openLightbox(src, triggerEl) {
-    lbItems = collectProjectImages(triggerEl && triggerEl.closest('.seqplay'));
+    lbItems = collectProjectImages(triggerEl && triggerEl.closest('.seqplay, [data-lb-scope]'));
     if (!lbItems.length) return;
     const found = lbItems.findIndex((x) => x.src === src);
     lbIndex = found >= 0 ? found : 0;
@@ -2830,9 +2942,11 @@ footer {
      ======================================================================== */
   function renderFramesHtml(frames) {
     return frames
-      .map(
-        (f) => `<figure class="rv${f.wide ? ' wide' : ''}" data-group="${esc(f.group || '')}">
-          <div class="frame-box${f.contain ? ' contain' : ''}${f.portrait ? ' portrait' : ''}" role="button" tabindex="0" data-lb-src="${esc(f.src)}" data-lb-cap="${esc(f.cap)}" aria-label="放大檢視：${esc(f.cap)}">
+      .map((f) =>
+        f.video
+          ? `<figure class="rv wide"><div class="video-box"><video src="${esc(f.video)}" poster="${esc(f.poster || '')}" muted loop playsinline controls preload="none" aria-label="${esc(f.cap)}"></video></div></figure>`
+          : `<figure class="rv${f.wide ? ' wide' : ''}" data-group="${esc(f.group || '')}">
+          <div class="frame-box${f.contain ? ' contain' : ''}${f.portrait ? ' portrait' : ''}" role="button" tabindex="0" data-lb-src="${esc(f.src)}" data-lb-cap="${esc(f.lbCap || f.cap)}" aria-label="放大檢視：${esc(f.cap)}">
             <img src="${esc(f.src)}" alt="${esc(f.cap)}" loading="lazy" decoding="async">
           </div>
           <figcaption>${esc(f.cap)}</figcaption>
@@ -2884,6 +2998,10 @@ footer {
     const sectionsHtml = p.sec
       ? p.sec
           .map((sec, secIdx) => {
+            if (sec.idx) {
+              return `<div class="work-index rv" role="navigation" aria-label="作品索引">${sec.idx.map((w) => `<button type="button" data-scroll-to="${esc(w.target)}"><div class="wi-pic"><img src="${esc(w.thumb)}" alt="" loading="lazy" decoding="async"></div><b>${esc(w.title)}</b><span>${esc(w.date)}</span></button>`).join('')}</div>`;
+            }
+
             const stepsHtml = (sec.steps || [])
               .map((st) => {
                 const defIdx = typeof st.defaultIdx === 'number' ? st.defaultIdx : st.items.length - 1;
@@ -2987,14 +3105,19 @@ footer {
                 ? `<div class="frames${sec.compact ? ' seq-grid' : ''}${sec.gridClass ? ' ' + sec.gridClass : ''}" id="assetGrid-${secIdx}">${renderFramesHtml(sec.frames)}</div>`
                 : '';
 
-            return `<div class="sh-row rv">
+            const inner = `<div class="sh-row rv">
               <h2 class="sh">${esc(sec.heading)}</h2>
               ${groupFilterHtml}
             </div>
+            ${sec.sub ? `<p class="work-meta rv">${esc(sec.sub)}</p>` : ''}
+            ${sec.credit ? `<p class="work-credit rv">${sec.creditLink ? `<a href="${esc(sec.creditLink)}" target="_blank" rel="noopener">${esc(sec.credit)}</a>` : esc(sec.credit)}</p>` : ''}
             ${stepsHtml}
             ${seqHtml}
             ${charCardsHtml}
             ${framesGridHtml}`;
+            return sec.scope
+              ? `<section class="work-block" id="${esc(sec.anchor)}" data-lb-scope>${inner}</section>`
+              : inner;
           })
           .join('')
       : '';
@@ -3236,6 +3359,15 @@ footer {
         }
       });
     });
+
+    projBody.querySelectorAll('[data-scroll-to]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const t = document.getElementById(btn.dataset.scrollTo);
+        if (t) t.scrollIntoView({ behavior: RM ? 'auto' : 'smooth', block: 'start' });
+      });
+    });
+    const vids = [...projBody.querySelectorAll('.video-box video')];
+    vids.forEach((v) => v.addEventListener('play', () => vids.forEach((o) => o !== v && o.pause())));
   }
 
   /* ========================================================================
