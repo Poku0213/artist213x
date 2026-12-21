@@ -2273,9 +2273,9 @@ footer {
   /* ========================================================================
      1. 作品集資料與公開清單設定
      若要公開開發中或接案作品，只需將 ID 加入 VISIBLE_IDS 即可。
-     可選 ID: 'kiriyama', 'seq01', 'skills', 'mrt', 'arcade'
+     可選 ID: 'kiriyama', 'ruins', 'seq01', 'skills', 'mrt', 'arcade'
      ======================================================================== */
-  const VISIBLE_IDS = ['kiriyama', 'seq01', 'skills'];
+  const VISIBLE_IDS = ['kiriyama', 'ruins', 'seq01', 'skills'];
 
   const HS_CAPS = ['主視角', '正面', '側面', '背面', '低角度', '線框'];
   const HS_WORKS = [
@@ -2458,6 +2458,47 @@ footer {
         }
       ],
       credits: '場景裡的武士、馬與騎手、烏鴉、雞、黑松、楓樹和鯱瓦，取自 Sketchfab 上 ggFalcon、chenchanchong、obeyjef、Lahcen.el、zixisun51、Hdjusj、Rigardas.Kusleika、mattzch、Helindu、seirogan 的模型（CC 授權），米子城懸魚取自 thank_you；地面貼圖來自 Poly Haven（CC0）。其餘建築和道具是我自己做的。'
+    },
+    {
+      id: 'ruins',
+      cat: '場景',
+      t: '遺跡四部曲',
+      y: '2026 年 12 月',
+      yl: '完成日',
+      tools: 'Blender、Cycles',
+      role: '場景設計、模組資產、建模擺放、材質、燈光、算圖',
+      img: 'img/ruins-04.webp',
+      lead: '同樣是遺跡，四種構圖，四種光。',
+      d: [
+        '課堂作業，原創場景。拱門、柱子和石塊模組都是自己建的，再分別搭成四個鏡頭。',
+        '每個鏡頭先用白模抓構圖和體量，再換上資產、打光。直接用 Cycles 算圖，沒有進 Photoshop 後製。'
+      ],
+      sec: [
+        {
+          heading: '四個場景',
+          frames: [
+            { src: 'img/ruins-01.webp', cap: '霧中拱門', wide: true },
+            { src: 'img/ruins-02.webp', cap: '深谷岩台', wide: true },
+            { src: 'img/ruins-03.webp', cap: '地下石橋', wide: true },
+            { src: 'img/ruins-04.webp', cap: '霧裡的神殿', wide: true }
+          ]
+        },
+        {
+          heading: '白模到成品',
+          compares: [
+            ['img/ruins-01-white.webp', 'img/ruins-01.webp', '白模', '成品', '霧中拱門'],
+            ['img/ruins-02-white.webp', 'img/ruins-02.webp', '白模', '成品', '深谷岩台'],
+            ['img/ruins-03-white.webp', 'img/ruins-03.webp', '白模', '成品', '地下石橋'],
+            ['img/ruins-04-white.webp', 'img/ruins-04.webp', '白模', '成品', '霧裡的神殿']
+          ]
+        },
+        {
+          heading: '模組資產',
+          frames: [
+            { src: 'img/ruins-kit.webp', cap: '四個場景使用的遺跡模組', wide: true }
+          ]
+        }
+      ]
     },
     {
       id: 'seq01',
@@ -2972,26 +3013,26 @@ footer {
         ? `<div data-lb-src="${esc(p.img)}" data-lb-cap="${esc(p.t)} — ${esc(p.lead)}" role="button" tabindex="0" aria-label="放大檢視主圖：${esc(p.t)}"><img src="${esc(p.img)}" alt="${esc(p.t)}" decoding="async"></div>`
         : media(p);
 
-    const compareHtml = p.cmp
-      ? `<div class="compare-wrap rv">
+    const renderCompareHtml = (cmp) => `<div class="compare-wrap rv">
           <div class="compare" style="--p:50%;--px:50">
-            <img src="${esc(p.cmp[1])}" alt="${esc(p.cmp[3])}">
-            <img class="top" src="${esc(p.cmp[0])}" alt="${esc(p.cmp[2])}">
-            <input type="range" min="0" max="100" value="50" aria-label="比較 ${esc(p.cmp[2])} 和 ${esc(p.cmp[3])}">
+            <img src="${esc(cmp[1])}" alt="${esc(cmp[3])}">
+            <img class="top" src="${esc(cmp[0])}" alt="${esc(cmp[2])}">
+            <input type="range" min="0" max="100" value="50" aria-label="比較 ${esc(cmp[2])} 和 ${esc(cmp[3])}">
             <div class="bar"></div>
-            <span class="t a">${esc(p.cmp[2])}</span>
-            <span class="t b">${esc(p.cmp[3])}</span>
+            <span class="t a">${esc(cmp[2])}</span>
+            <span class="t b">${esc(cmp[3])}</span>
           </div>
           <div class="compare-bar-meta">
-            <div class="cap2">${esc(p.cmp[4])}</div>
+            <div class="cap2">${esc(cmp[4])}</div>
             <div class="compare-presets" role="group" aria-label="快速切換對比比例">
-              <button type="button" class="preset-btn" data-val="100">${esc(p.cmp[2])} 100%</button>
+              <button type="button" class="preset-btn" data-val="100">${esc(cmp[2])} 100%</button>
               <button type="button" class="preset-btn on" data-val="50">對半 50%</button>
               <button type="button" class="preset-btn" data-val="0">成品 100%</button>
             </div>
           </div>
-        </div>`
-      : '';
+        </div>`;
+
+    const compareHtml = p.cmp ? renderCompareHtml(p.cmp) : '';
 
     const topFramesHtml = p.frames ? `<div class="frames">${renderFramesHtml(p.frames)}</div>` : '';
 
@@ -3100,6 +3141,11 @@ footer {
               </div>`;
             }
 
+            const comparesHtml =
+              sec.compares && sec.compares.length
+                ? sec.compares.map((cmp) => renderCompareHtml(cmp)).join('')
+                : '';
+
             const framesGridHtml =
               sec.frames && sec.frames.length
                 ? `<div class="frames${sec.compact ? ' seq-grid' : ''}${sec.gridClass ? ' ' + sec.gridClass : ''}" id="assetGrid-${secIdx}">${renderFramesHtml(sec.frames)}</div>`
@@ -3111,6 +3157,7 @@ footer {
             </div>
             ${sec.sub ? `<p class="work-meta rv">${esc(sec.sub)}</p>` : ''}
             ${sec.credit ? `<p class="work-credit rv">${sec.creditLink ? `<a href="${esc(sec.creditLink)}" target="_blank" rel="noopener">${esc(sec.credit)}</a>` : esc(sec.credit)}</p>` : ''}
+            ${comparesHtml}
             ${stepsHtml}
             ${seqHtml}
             ${charCardsHtml}
@@ -3150,11 +3197,12 @@ footer {
       projBody.classList.add('proj-enter');
     }
 
-    // Wire Before/After Slider & Presets
-    const cmpEl = projBody.querySelector('.compare');
-    if (cmpEl) {
+    // Wire Before/After Slider & Presets (scoped per .compare-wrap)
+    projBody.querySelectorAll('.compare-wrap').forEach((wrap) => {
+      const cmpEl = wrap.querySelector('.compare');
+      if (!cmpEl) return;
       const range = cmpEl.querySelector('input[type="range"]');
-      const presets = projBody.querySelectorAll('.compare-presets .preset-btn');
+      const presets = wrap.querySelectorAll('.compare-presets .preset-btn');
       const applyCmpVal = (val) => {
         const num = Number(val);
         cmpEl.style.setProperty('--p', `${num}%`);
@@ -3164,7 +3212,7 @@ footer {
       };
       range.addEventListener('input', () => applyCmpVal(range.value));
       presets.forEach((b) => b.addEventListener('click', () => applyCmpVal(b.dataset.val)));
-    }
+    });
 
     // Wire Version & Pass Stepper Tabs + Stage Click to Lightbox
     projBody.querySelectorAll('.steps').forEach((wrap) => {
