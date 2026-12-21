@@ -2275,9 +2275,9 @@ footer {
   /* ========================================================================
      1. 作品集資料與公開清單設定
      若要公開開發中或接案作品，只需將 ID 加入 VISIBLE_IDS 即可。
-     可選 ID: 'kiriyama', 'ruins', 'seq01', 'skills', 'mrt', 'arcade'
+     可選 ID: 'kiriyama', 'ruins', 'seq01', 'skills', 'ps', 'perfume', 'mrt', 'arcade'
      ======================================================================== */
-  const VISIBLE_IDS = ['kiriyama', 'ruins', 'seq01', 'skills'];
+  const VISIBLE_IDS = ['kiriyama', 'ruins', 'seq01', 'skills', 'ps', 'perfume'];
 
   const HS_CAPS = ['主視角', '正面', '側面', '背面', '低角度', '線框'];
   const HS_WORKS = [
@@ -2659,6 +2659,64 @@ footer {
       ]
     },
     {
+      id: 'ps',
+      cat: '平面',
+      t: 'Photoshop 合成練習',
+      y: '2024',
+      tools: 'Photoshop',
+      role: '影像合成',
+      img: 'img/ps-cover.webp',
+      lead: '兩張 Photoshop 合成練習。',
+      d: ['立體船海報是跟著老師步驟完成的課堂練習。'],
+      sec: [
+        {
+          heading: '3D 立體船海報',
+          frames: [
+            { src: 'img/ps-ship.webp', cap: '課堂練習，跟著老師步驟完成，素材由老師提供。', wide: true, contain: true }
+          ]
+        },
+        {
+          heading: 'Winter 花卉合成',
+          frames: [
+            { src: 'img/ps-winter.webp', cap: '人像與花材素材取自網路，版權屬原權利人；僅供學習展示，非商業用途。', wide: true, contain: true }
+          ]
+        }
+      ]
+    },
+    {
+      id: 'perfume',
+      cat: '影片',
+      t: '香水廣告',
+      y: '2024',
+      tools: 'Premiere Pro',
+      role: '企劃分鏡、攝影、燈光擺設、剪輯調色',
+      img: 'img/perfume-cover.webp',
+      lead: '想把一瓶香水拍出質感。',
+      d: ['以 BVLGARI MAN Glacial Essence 為題的小組拍攝，非品牌官方廣告。水滴畫面為網路素材。'],
+      team: [
+        { role: '組員', name: '林裕風', tasks: '拍攝、道具提供、分鏡繪製' },
+        { role: '組員', name: '林昱姮', tasks: '拍攝、道具提供、分鏡繪製' },
+        { role: '組員', name: '蕭毓羲', tasks: '特效、3D 模型' }
+      ],
+      sec: [
+        {
+          heading: '影片',
+          frames: [
+            { video: 'video/perfume.mp4', poster: 'img/perfume-cover.webp', cap: '香水廣告，32 秒', sound: true }
+          ]
+        },
+        {
+          heading: '畫面截圖',
+          frames: [
+            { src: 'img/perfume-01.webp', cap: '布料上的瓶身' },
+            { src: 'img/perfume-02.webp', cap: '逆光全瓶' },
+            { src: 'img/perfume-03.webp', cap: '瓶身特寫' },
+            { src: 'img/perfume-04.webp', cap: '正面' }
+          ]
+        }
+      ]
+    },
+    {
       id: 'mrt',
       cat: '動態設計',
       t: '捷運車廂資訊 UI 動畫',
@@ -2981,7 +3039,7 @@ footer {
     return frames
       .map((f) =>
         f.video
-          ? `<figure class="rv wide"><div class="video-box"><video src="${esc(f.video)}" poster="${esc(f.poster || '')}" muted loop playsinline controls preload="none" aria-label="${esc(f.cap)}"></video></div></figure>`
+          ? `<figure class="rv wide"><div class="video-box"><video src="${esc(f.video)}" poster="${esc(f.poster || '')}"${f.sound ? '' : ' muted loop'} playsinline controls preload="none" aria-label="${esc(f.cap)}"></video></div></figure>`
           : `<figure class="rv${f.wide ? ' wide' : ''}" data-group="${esc(f.group || '')}">
           <div class="frame-box${f.contain ? ' contain' : ''}${f.portrait ? ' portrait' : ''}" role="button" tabindex="0" data-lb-src="${esc(f.src)}" data-lb-cap="${esc(f.lbCap || f.cap)}" aria-label="放大檢視：${esc(f.cap)}">
             <img src="${esc(f.src)}" alt="${esc(f.cap)}" loading="lazy" decoding="async">
