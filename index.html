@@ -2652,6 +2652,9 @@ footer {
               : []),
             { video: `video/hs-${n}-turntable.mp4`, poster: `img/hs-${n}-01.webp`, cap: `${title} 360° 轉台` },
             ...HS_CAPS.map((cap, k) => ({ src: `img/hs-${n}-0${k + 1}.webp`, cap, lbCap: `${title} — ${cap}` })),
+            ...(n === 'strangehandrobot'
+              ? [{ src: `img/hs-${n}-pose.webp`, cap: 'Pose 展示', lbCap: `${title} — Pose 展示`, wide: true }]
+              : []),
             ...(n === 'treemonster'
               ? [{ src: `img/hs-${n}-rig.webp`, cap: 'Maya 骨架綁定', lbCap: `${title} — Maya 骨架綁定`, wide: true }]
               : [])
