@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b0a09">
+<title>3D 接案｜Poku 張睿洋</title>
+<meta name="description" content="Poku 的 3D 接案服務：3D 場景概念、遊戲模型與道具、角色建模、風格化動畫短片。服務內容與起跳報價。">
+<meta property="og:title" content="3D 接案｜Poku 張睿洋">
+<meta property="og:description" content="場景概念、遊戲模型、風格化動畫。看服務內容與報價區間。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://poku0213.github.io/artist213x/commission.html">
+<meta property="og:image" content="https://poku0213.github.io/artist213x/img/ruins-04.webp">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%230b0a09'/%3E%3Ctext x='14' y='47' font-family='Georgia,serif' font-weight='900' font-size='42' fill='%23f1ebe1'%3EP%3C/text%3E%3Ccircle cx='48' cy='43' r='5' fill='%23d6402f'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  color-scheme: dark;
+  --bg: #0b0a09;
+  --bg-elevated: #191614;
+  --ink: #f1ebe1;
+  --ink-2: #c8bfb2;
+  --ink-3: #91887c;
+  --line: rgba(241, 235, 225, 0.11);
+  --line-strong: rgba(241, 235, 225, 0.24);
+  --accent: #d6402f;
+  --accent-hover: #e55342;
+  --accent-soft: rgba(214, 64, 47, 0.14);
+  --serif: "Noto Serif TC", Georgia, serif;
+  --sans: "Inter", "Noto Sans TC", system-ui, -apple-system, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, monospace;
+  --gutter: max(5vw, 18px);
+}
+@supports (color: oklch(0.5 0.1 50)) {
+  :root { --accent: oklch(0.575 0.205 27); --accent-hover: oklch(0.635 0.205 27); }
+}
+
+*, *::before, *::after { box-sizing: border-box; min-width: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 84px; -webkit-tap-highlight-color: transparent; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.65 var(--sans); -webkit-font-smoothing: antialiased; }
+img { display: block; max-width: 100%; }
+a { color: inherit; }
+p { margin: 0; }
+button { font: inherit; color: inherit; }
+[hidden] { display: none !important; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.pad { padding-inline: var(--gutter); }
+.wrap { max-width: 1320px; margin: 0 auto; }
+
+nav { position: sticky; top: 0; z-index: 30; display: flex; align-items: center; gap: 4px; padding-block: 12px; background: rgba(11, 10, 9, 0.84); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom: 1px solid var(--line); }
+nav .logo { margin-right: auto; font: 900 22px/1 var(--serif); letter-spacing: -0.02em; text-decoration: none; }
+nav .logo i { font-style: normal; color: var(--accent); }
+nav .l { display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; border-radius: 6px; font-size: 14px; font-weight: 500; color: var(--ink-2); text-decoration: none; }
+
+.hero { position: relative; display: flex; align-items: flex-end; min-height: min(72svh, 720px); padding-block: 120px clamp(32px, 5vw, 60px); background: #070605 url("img/ruins-04.webp") 50% 40% / cover; }
+.hero::before { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(11, 10, 9, 0.3) 0%, rgba(11, 10, 9, 0.2) 40%, rgba(11, 10, 9, 0.96) 100%); }
+.hero .wrap { position: relative; width: 100%; }
+.status-tag { display: inline-flex; align-items: center; gap: 8px; min-height: 36px; padding: 0 14px; border: 1px solid var(--accent); border-radius: 999px; background: rgba(11, 10, 9, 0.7); font-size: 14px; font-weight: 500; }
+.status-tag i { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
+h1 { margin: 18px 0 0; font: 900 clamp(56px, 9vw, 132px)/1.05 var(--serif); letter-spacing: -0.025em; }
+.lead { margin-top: 14px; font-size: clamp(16px, 1.55vw, 20px); color: var(--ink-2); }
+
+.btn { display: inline-flex; align-items: center; min-height: 52px; margin-top: 26px; padding: 0 28px; border-radius: 999px; background: var(--ink); color: var(--bg); font-weight: 700; text-decoration: none; }
+
+.sec { padding-block: clamp(64px, 8vw, 112px); }
+h2 { margin: 0; padding-bottom: 18px; border-bottom: 1px solid var(--line); font: 900 clamp(36px, 5vw, 72px)/1 var(--serif); letter-spacing: -0.02em; }
+.plans { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 48px clamp(24px, 3vw, 44px); margin-top: clamp(28px, 4vw, 44px); }
+.plan { display: flex; flex-direction: column; align-items: flex-start; }
+.plan img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border: 1px solid var(--line); border-radius: 4px; background: var(--bg-elevated); }
+.plan .cap { margin-top: 8px; font-size: 13px; color: var(--ink-3); }
+.plan h3 { margin: 22px 0 0; font: 600 clamp(22px, 2vw, 28px)/1.3 var(--serif); }
+.plan .price { margin: 10px 0 12px; font: 500 clamp(17px, 1.5vw, 21px)/1.5 var(--mono); }
+.plan .price span { font: 14px var(--sans); color: var(--ink-3); }
+.plan .what { margin-bottom: 14px; color: var(--ink-2); }
+.plan a { display: inline-flex; align-items: center; min-height: 44px; margin-top: auto; font-size: 14px; text-underline-offset: 4px; text-decoration-color: var(--line-strong); }
+.note { margin-top: 40px; padding-top: 18px; border-top: 1px solid var(--line); font-size: 14px; color: var(--ink-3); }
+.note a { color: var(--ink-2); text-underline-offset: 4px; }
+.note p + p { margin-top: 8px; }
+
+.contact { background: var(--accent); color: #fff; }
+.contact h2 { padding: 0; border: 0; font-size: clamp(48px, 8vw, 120px); }
+.contact :focus-visible { outline-color: #fff; }
+.links { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 20px 28px; margin-top: clamp(32px, 4vw, 52px); padding-top: 22px; border-top: 1px solid rgba(255, 255, 255, 0.35); }
+.links small { display: block; font-size: 13px; }
+.links .row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; min-height: 44px; font-weight: 500; }
+.links a { text-underline-offset: 4px; }
+.copy-btn { min-height: 36px; padding: 0 12px; border: 1px solid rgba(255, 255, 255, 0.45); border-radius: 999px; background: rgba(11, 10, 9, 0.22); font-size: 13px; font-weight: 500; cursor: pointer; }
+footer { padding-block: 22px; font-size: 13px; color: var(--ink-3); }
+
+#toast { position: fixed; left: 50%; bottom: 20px; z-index: 90; transform: translate(-50%, 16px); padding: 10px 18px; border: 1px solid var(--line-strong); border-radius: 999px; background: var(--bg-elevated); font-size: 14px; opacity: 0; pointer-events: none; transition: opacity 200ms, transform 200ms; }
+#toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+@media (hover: hover) and (pointer: fine) {
+  nav .l:hover { color: var(--ink); background: rgba(241, 235, 225, 0.06); }
+  .plan a:hover, .note a:hover { color: var(--accent-hover); }
+  .copy-btn:hover { background: rgba(11, 10, 9, 0.42); }
+}
+@media (max-width: 820px) { .plans { grid-template-columns: minmax(0, 1fr); } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } #toast { transition: none; } }
+</style>
+</head>
+<body>
+
+<nav class="pad" aria-label="主導覽列">
+  <a class="logo" href="index.html">Poku<i>.</i></a>
+  <a class="l" href="#plans">方案</a>
+  <a class="l" href="#contact">聯絡</a>
+  <a class="l" href="index.html">作品集</a>
+</nav>
+
+<main>
+  <header class="hero pad">
+    <div class="wrap">
+      <span class="status-tag"><i aria-hidden="true"></i>2027 Q1 開放接案中</span>
+      <h1>3D 接案</h1>
+      <p class="lead">做場景、做角色和道具，也做動畫短片。</p>
+      <a class="btn" data-quote href="mailto:tea09150303@gmail.com?subject=3D%20%E6%8E%A5%E6%A1%88%E8%A9%A2%E5%83%B9">快速詢價</a>
+    </div>
+  </header>
+
+  <section class="sec pad" id="plans">
+    <div class="wrap">
+      <h2>服務與報價</h2>
+      <div class="plans">
+        <article class="plan">
+          <img src="img/hs-strangehandrobot-01.webp" alt="長臂機器人 3D 模型" loading="lazy">
+          <p class="cap">長臂機器人，原創設計</p>
+          <h3>遊戲／產品 3D 模型</h3>
+          <p class="price">NT$3,000 – 12,000<span>／件</span></p>
+          <p class="what">硬表面道具、載具、武器或角色。包含建模、UV 和 PBR 貼圖，可加購綁骨。</p>
+          <a href="index.html#p-skills">看技能競賽模型</a>
+        </article>
+        <article class="plan">
+          <img src="img/ruins-01.webp" alt="遺跡四部曲：霧中拱門" loading="lazy">
+          <p class="cap">《遺跡四部曲》霧中拱門</p>
+          <h3>3D 場景概念與模組</h3>
+          <p class="price">NT$12,000 – 35,000+<span>／景</span></p>
+          <p class="what">風格化或寫實場景設計、模組包、燈光氛圍和靜態算圖。</p>
+          <a href="index.html#p-kiriyama">看戰國・霧山峠</a>
+        </article>
+        <article class="plan">
+          <img src="img/rain-s03-321.webp" alt="《逆雨》漫畫網點風短片劇照" loading="lazy">
+          <p class="cap">《逆雨》劇照，角色設定：林裕風</p>
+          <h3>風格化／商業 3D 短片</h3>
+          <p class="price">NT$8,000 – 25,000+<span>／支</span></p>
+          <p class="what">5–15 秒。漫畫網點視覺、產品動態展示或創作者片頭。</p>
+          <a href="index.html#p-seq01">看《逆雨》</a>
+        </article>
+      </div>
+      <div class="note">
+        <p>以上是起跳報價區間，實際金額看完需求後確認。</p>
+        <p id="shopeeLine" hidden>需要做成實體？3D 列印合作請到蝦皮 <a id="shopeeLink" href="#plans" target="_blank" rel="noopener">PokuPrintku 波庫工坊</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec pad contact" id="contact">
+    <div class="wrap">
+      <h2>聊聊你的案子</h2>
+      <a class="btn" data-quote href="mailto:tea09150303@gmail.com?subject=3D%20%E6%8E%A5%E6%A1%88%E8%A9%A2%E5%83%B9">快速詢價</a>
+      <div class="links">
+        <div>
+          <small>Email</small>
+          <div class="row"><a href="mailto:tea09150303@gmail.com">tea09150303@gmail.com</a><button type="button" class="copy-btn" data-copy="tea09150303@gmail.com">複製信箱</button></div>
+        </div>
+        <div>
+          <small>Discord</small>
+          <div class="row">pokuismedesu<button type="button" class="copy-btn" data-copy="pokuismedesu">複製 ID</button></div>
+        </div>
+        <div>
+          <small>Instagram</small>
+          <div class="row"><a href="https://www.instagram.com/artist213x/" target="_blank" rel="noopener">@artist213x</a></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="pad"><div class="wrap">© 2026 Poku 張睿洋</div></footer>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* 由 Poku 填入完整 https 網址。
+   quoteForm 留空時，詢價按鈕開 Email；shopee 留空時，蝦皮那行不顯示。 */
+const SITE_LINKS = {
+  quoteForm: '',
+  shopee: ''
+};
+
+if (SITE_LINKS.quoteForm) {
+  document.querySelectorAll('[data-quote]').forEach((a) => {
+    a.href = SITE_LINKS.quoteForm;
+    a.target = '_blank';
+    a.rel = 'noopener';
+  });
+}
+if (SITE_LINKS.shopee) {
+  document.querySelector('#shopeeLink').href = SITE_LINKS.shopee;
+  document.querySelector('#shopeeLine').hidden = false;
+}
+
+const toast = document.querySelector('#toast');
+let toastTimer;
+document.querySelectorAll('[data-copy]').forEach((btn) => {
+  btn.addEventListener('click', async () => {
+    const text = btn.dataset.copy;
+    let ok = true;
+    try {
+      await navigator.clipboard.writeText(text);
+    } catch {
+      ok = false;
+    }
+    toast.textContent = ok ? `已複製 ${text}` : `請手動複製：${text}`;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toast.classList.remove('show'), 2400);
+  });
+});
+</script>
+</body>
+</html>
